@@ -6,8 +6,7 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
     driver_option.add_argument("--disable-dev-shm-usage")
   end
 
-  teardown do
-    Capybara.reset_sessions!
-    page.driver.browser.navigate.to("about:blank")
+  def reset!
+    # Chrome 158 でのリセット時エラーを回避するため何もしない
   end
 end
