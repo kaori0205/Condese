@@ -5,6 +5,13 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "chrome",
+            "request": "launch",
+            "name": "localhost に対して Chrome を起動する",
+            "url": "http://localhost:3000",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
             "type": "rdbg",
             "name": "Debug current file with rdbg",
             "request": "launch",
@@ -16,13 +23,6 @@
             "type": "rdbg",
             "name": "Attach with rdbg",
             "request": "attach"
-        },
-        {
-            "type": "chrome",
-            "request": "launch",
-            "name": "Rails (localhost:3000)",
-            "url": "http://localhost:3000",
-            "webRoot": "${workspaceFolder}"
         }
     ]
 }
