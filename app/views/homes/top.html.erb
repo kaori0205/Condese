@@ -1,1 +1,54 @@
-<h1>Topページ</h1>
+<div class="wrapper">
+  <!-- 1. ヘッダー -->
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+    </div>
+    <nav class="header-nav">
+      <ul class="nav-list">
+        <li><%= link_to "新規登録", "#", class: "nav-link" %></li>
+        <li><%= link_to "ログイン", "#", class: "nav-link" %></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. メイン画像エリア -->
+    <section class="main-visual"></section>
+
+    <!-- 3. サイト説明エリア -->
+    <section class="site-description-section">
+      <div class="site-description-box">
+        <h3>状態（Condition）をぎゅっと凝縮して（Condense）気楽に整える（Ease）</h3>
+      </div>
+    </section>
+
+    <!-- 4. 当サイトの特徴（3カラム） -->
+    <section class="features-section">
+      <div class="features-container">
+        <div class="feature-card">
+          <h3>心地よい朝のサポート</h3>
+          <p>名言や天気・気圧の目安を確認し、気持ちを切り替えて1日を始めます。</p>
+        </div>
+        <div class="feature-card">
+          <h3>夜のワンタップ記録</h3>
+          <p>体調を記録し、その日の状態に合ったメッセージやセルフケアのヒントを受け取ります。</p>
+        </div>
+        <div class="feature-card">
+          <h3>カレンダー・グラフで振り返り</h3>
+          <p>過去の記録から体調の波や傾向を把握し、生活のリズムを整えます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. お問い合わせエリア -->
+    <section class="contact-section">
+      <%= link_to "お問い合わせはこちら", "#", class: "contact-btn" %>
+    </section>
+  </main>
+
+  <!-- 5. フッター -->
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
+</div>
