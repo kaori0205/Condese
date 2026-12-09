@@ -1,10 +1,158 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* 全体リセット・基本設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 1. ヘッダー */
+.header {
+  background-color: #d9e8fb; /* ワイヤーフレームの水色 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+}
+
+.header-logo-image {
+  display: block;
+  width: clamp(180px, 22vw, 260px);
+  height: auto;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+/* 2. メイン画像エリア */
+.main-visual {
+  background-image: url("main.png");
+  background-position: center;
+  background-size: cover;
+  width: 100%;
+  height: clamp(260px, 35vw, 520px);
+  margin-top: 24px;
+}
+
+.site-description-section {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+
+.site-description-box {
+  background-color: #ffe6cc; /* ワイヤーフレームの薄オレンジ */
+  border: 1px solid #d79b00;
+  border-radius: 12px;
+  padding: 20px 32px;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 3. 当サイトの特徴（3カラム） */
+.features-section {
+  padding: 48px 40px;
+  background-color: #fff;
+}
+
+.features-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.feature-card {
+  flex: 1;
+  background-color: #f5f5f5; /* ワイヤーフレームの薄グレー */
+  border: 1px solid #666;
+  border-radius: 24px;
+  padding: 40px 20px;
+  text-align: center;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 4. お問い合わせエリア */
+.contact-section {
+  background-color: #e1d5e7; /* ワイヤーフレームの薄紫 */
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.contact-btn {
+  display: inline-block;
+  background-color: #fff;
+  border: 1px solid #9673a6;
+  border-radius: 8px;
+  padding: 14px 36px;
+  font-weight: bold;
+}
+
+.contact-btn:hover {
+  background-color: #f9f5fb;
+}
+
+/* 5. フッター */
+.footer {
+  background-color: #cccccc; /* ワイヤーフレームのグレー */
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* スマホ対応（レスポンシブ） */
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .header-logo-image {
+    width: clamp(140px, 38vw, 180px);
+  }
+
+  .nav-list {
+    gap: 12px;
+  }
+
+  .main-visual {
+    height: auto;
+    aspect-ratio: 1031 / 348;
+    margin-top: 16px;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  .site-description-box {
+    width: 100%;
+    padding: 20px 16px;
+    white-space: normal;
+  }
+
+  .features-container {
+    flex-direction: column;
+  }
+}
