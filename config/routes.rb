@@ -14,5 +14,5 @@ Rails.application.routes.draw do
 
   root "homes#top"    # get 'top' => 'homes#top'からの差し替え
   get "mypage", to: "mypages#show"
-  resources :inquiries, only: [:new, :create]
+  resources :inquiries, only: [ :new, :create ]
 end
