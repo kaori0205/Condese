@@ -1,0 +1,40 @@
+<div class="inquiry-container">
+  <h1>お問い合わせ</h1>
+  <p>サービスに関するご質問や不具合のご報告など、お気軽にお問い合わせください。</p>
+
+  <%= form_with model: @inquiry, local: true do |f| %>
+    <% if @inquiry.errors.any? %>
+      <div class="error-messages">
+        <h2><%= @inquiry.errors.count %>件のエラーがあります：</h2>
+        <ul>
+          <% @inquiry.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= f.label :email, "メールアドレス（必須）" %><br>
+      <%= f.email_field :email, placeholder: "example@email.com", required: true %>
+    </div>
+
+    <div class="field">
+      <%= f.label :subject, "件名（必須）" %><br>
+      <%= f.text_field :subject, placeholder: "例：体調記録の入力方法について", required: true %>
+    </div>
+
+    <div class="field">
+      <%= f.label :body, "お問い合わせ内容（必須）" %><br>
+      <%= f.text_area :body, rows: 6, placeholder: "具体的な内容をご記入ください", required: true %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "送信する" %>
+    </div>
+  <% end %>
+
+  <div class="back-link">
+    <%= link_to "トップページへ戻る", root_path %>
+  </div>
+</div>
