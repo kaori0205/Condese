@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
+  devise_for :users
   root "homes#top"    # get 'top' => 'homes#top'からの差し替え
   get "mypage", to: "mypages#show"
   resources :inquiries, only: [ :new, :create ]
