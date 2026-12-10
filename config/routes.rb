@@ -11,7 +11,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-
-  # get 'top' => 'homes#top'を以下に差し替え
-  root "homes#top"
+  
+  root "homes#top"    # get 'top' => 'homes#top'からの差し替え
+  get "mypage", to: "mypages#show"
 end

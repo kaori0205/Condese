@@ -1,0 +1,113 @@
+/* =========================================
+   マイページ専用スタイル（mypages.css）
+   ========================================= */
+.mypage-container {
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+}
+
+/* メイン2カラム構成 */
+.mypage-main-wrapper {
+  display: flex;
+  flex: 1;
+}
+
+/* 左メインカラム（薄黄） */
+.mypage-primary-column {
+  flex: 2;
+  background-color: #fff2cc;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 右サイドバー（薄紫） */
+.mypage-sidebar-column {
+  flex: 1;
+  background-color: #e1d5e7;
+  padding: 28px 24px;
+  display: flex;
+}
+
+/* 共通カード */
+.mypage-card {
+  background-color: #f5f5f5;
+  border: 1px solid #666;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mypage-weather-card {
+  width: 60%;
+  min-height: 60px;
+}
+
+.mypage-daily-quote-card {
+  width: 85%;
+  min-height: 100px;
+  margin: 0 auto;
+}
+
+.mypage-action-area {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+/* コンディション記録ボタン（薄オレンジ） */
+.mypage-record-btn {
+  background-color: #ffe6cc;
+  border: 1px solid #d79b00;
+  border-radius: 12px;
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.mypage-record-btn:hover {
+  opacity: 0.85;
+}
+
+.mypage-record-btn:active {
+  transform: scale(0.98);
+}
+
+.mypage-chart-calendar-card {
+  min-height: 260px;
+  border-radius: 24px;
+}
+
+.mypage-tips-card {
+  width: 100%;
+  min-height: 400px;
+  border-radius: 24px;
+}
+
+/* スマホ・タブレット向けレスポンシブ対応 */
+@media (max-width: 768px) {
+  .mypage-main-wrapper {
+    flex-direction: column;
+  }
+
+  .mypage-primary-column,
+  .mypage-sidebar-column {
+    padding: 20px 16px;
+  }
+
+  .mypage-weather-card,
+  .mypage-daily-quote-card {
+    width: 100%;
+  }
+}

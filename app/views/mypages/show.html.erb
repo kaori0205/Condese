@@ -1,0 +1,57 @@
+<% content_for :title, "マイページ | Condese" %>
+
+<div class="mypage-container">
+    <!-- ヘッダー -->
+    <header class="header">
+      <div class="header-logo">
+        <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+      </div>
+      <nav class="header-nav">
+        <ul class="nav-list">
+          <li><%= link_to "アカウント情報編集", "#account", class: "nav-link" %></li>
+          <li><%= link_to "ログアウト", "#logout", class: "nav-link" %></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- メインコンテンツ（2カラム構成） -->
+    <main class="mypage-main-wrapper">
+      <!-- 左メインエリア -->
+      <section class="mypage-primary-column">
+        <!-- 天気・気圧ウィジェット -->
+        <div class="mypage-card mypage-weather-card">
+          <p>天気や気圧など</p>
+        </div>
+
+        <!-- 今日の一言 -->
+        <div class="mypage-card mypage-daily-quote-card">
+          <p>今日の一言</p>
+        </div>
+
+        <!-- コンディション記録ボタン（アクション） -->
+        <div class="mypage-action-area">
+          <button type="button" class="mypage-record-btn">
+            コンディション記録はこちら
+          </button>
+        </div>
+
+        <!-- カレンダー表示／記録グラフ -->
+        <div class="mypage-card mypage-chart-calendar-card">
+          <p>カレンダー表示／記録グラフ</p>
+        </div>
+      </section>
+
+      <!-- 右サイドバー -->
+      <aside class="mypage-sidebar-column">
+        <div class="mypage-card mypage-tips-card">
+          <p>ストレス解消や気分転換のヒント</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+      <p>&copy; 2026 Condese</p>
+      <!-- ※Page-1テキストにある「お問い合わせはこちら」を入れる場合はここに追加可能 -->
+    </footer>
+</div>
