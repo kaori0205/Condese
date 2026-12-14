@@ -1,54 +1,190 @@
+<%# ブラウザタブのタイトルを指定 %>
 <% content_for :title, "マイページ | Condese" %>
 
 <div class="mypage-container">
-    <!-- ヘッダー -->
-    <header class="header">
-      <div class="header-logo">
-        <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+  <%# ヘッダー領域（ロゴとアカウント操作・ログアウト） %>
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+    </div>
+    <nav class="header-nav">
+      <ul class="nav-list">
+        <li><%= link_to "アカウント情報編集", "#account", class: "nav-link" %></li>
+        <li><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-link" %></li>
+      </ul>
+    </nav>
+  </header>
+
+  <%# メインコンテンツ（左メインエリア + 右サイドバーの2カラム） %>
+  <main class="mypage-main-wrapper">
+    <%# 左メインエリア：ウィジェット・記録ボタン・グラフ・履歴 %>
+    <section class="mypage-primary-column">
+      <%# 天気・気圧表示エリア（今後 weather_logs と連携する枠） %>
+      <div class="mypage-card mypage-weather-card">
+        <p>天気や気圧など</p>
       </div>
-      <nav class="header-nav">
-        <ul class="nav-list">
-          <li><%= link_to "アカウント情報編集", "#account", class: "nav-link" %></li>
-          <li><%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "nav-link" %></li>
-        </ul>
-      </nav>
-    </header>
-    <!-- メインコンテンツ（2カラム構成） -->
-    <main class="mypage-main-wrapper">
-      <!-- 左メインエリア -->
-      <section class="mypage-primary-column">
-        <!-- 天気・気圧ウィジェット -->
-        <div class="mypage-card mypage-weather-card">
-          <p>天気や気圧など</p>
-        </div>
 
-        <!-- 今日の一言 -->
-        <div class="mypage-card mypage-daily-quote-card">
-          <p>今日の一言</p>
-        </div>
+      <%# 今日の一言エリア（今後 daily_quotes と連携する枠） %>
+      <div class="mypage-card mypage-daily-quote-card">
+        <p>今日の一言</p>
+      </div>
 
-        <!-- コンディション記録ボタン（アクション） -->
-        <div class="mypage-action-area">
-          <%= link_to "コンディション記録はこちら", new_health_log_path, class: "mypage-record-btn" %>
-        </div>
+      <%# コンディション新規記録画面（health_logs#new）への遷移リンク %>
+      <div class="mypage-action-area">
+        <%= link_to "コンディション記録はこちら", new_health_log_path, class: "mypage-record-btn" %>
+      </div>
 
-        <!-- カレンダー表示／記録グラフ -->
-        <div class="mypage-card mypage-chart-calendar-card">
-          <p>カレンダー表示／記録グラフ</p>
-        </div>
+      <%# コンディション推移グラフ（点をクリックすると該当データの編集画面へ遷移） %>
+      <section class="mypage-card mypage-chart-section">
+        <h3>コンディション推移グラフ</h3>
+        <p class="chart-hint">グラフ上の点をクリックすると、その記録の編集画面に移動します。</p>
+        <% if @chart_items.present? %>
+          <%# JSON化した @chart_items を data-items 属性に持たせてJSへ渡す %>
+          <div class="mypage-chart-container">
+            <canvas id="healthLogChart" data-items="<%= @chart_items.to_json %>"></canvas>
+          </div>
+        <% else %>
+          <p>記録が増えるとグラフが表示されます。</p>
+        <% end %>
       </section>
 
-      <!-- 右サイドバー -->
-      <aside class="mypage-sidebar-column">
-        <div class="mypage-card mypage-tips-card">
-          <p>ストレス解消や気分転換のヒント</p>
-        </div>
-      </aside>
-    </main>
+      <%# 記録履歴一覧（各行クリックで edit_health_log_path(log) へ遷移） %>
+      <section class="mypage-card mypage-history">
+        <h3>記録履歴</h3>
 
-    <!-- フッター -->
-    <footer class="footer">
-      <p>&copy; 2026 Condese</p>
-      <!-- ※Page-1テキストにある「お問い合わせはこちら」を入れる場合はここに追加可能 -->
-    </footer>
+        <% if @health_logs.present? %>
+          <ul class="history-list">
+            <% @health_logs.each do |log| %>
+              <li class="history-item">
+                <%= link_to edit_health_log_path(log), class: "history-item-link" do %>
+                  <strong><%= log.recorded_date.strftime("%Y/%m/%d") %></strong>
+                  <span>（<%= log.morning? ? "朝" : "夜" %>）</span>
+                  <span>体調: <%= log.condition_score %></span>
+                  <% if log.sleep_hours.present? %>
+                    <span>/ 睡眠: <%= log.sleep_hours %>h</span>
+                  <% end %>
+                  <% if log.memo.present? %>
+                    <span>/ メモ: <%= truncate(log.memo, length: 20) %></span>
+                  <% end %>
+                  <span class="history-edit-label">[編集]</span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p>まだコンディション記録がありません。</p>
+        <% end %>
+      </section>
+    </section>
+
+    <%# 右サイドバー（今後 refresh_tips と連携する枠） %>
+    <aside class="mypage-sidebar-column">
+      <div class="mypage-card mypage-tips-card">
+        <p>ストレス解消や気分転換のヒント</p>
+      </div>
+    </aside>
+  </main>
+
+  <%# フッター領域 %>
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
 </div>
+
+<% if @chart_items.present? %>
+  <%# Chart.js 本体の読み込み %>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // 通常読み込み時と Turbo 遷移時の両方でグラフを初期化する
+    document.addEventListener("turbo:load", initHealthLogChart);
+    document.addEventListener("DOMContentLoaded", initHealthLogChart);
+
+    function initHealthLogChart() {
+      const canvas = document.getElementById("healthLogChart");
+      if (!canvas) return;
+
+      // data-items の JSON 文字列を JavaScript の配列に変換
+      const items = JSON.parse(canvas.dataset.items || "[]");
+      if (items.length === 0) return;
+
+      // 画面再描画時に古いグラフインスタンスが残らないよう破棄する
+      if (canvas._chartInstance) {
+        canvas._chartInstance.destroy();
+      }
+
+      // 折れ線グラフを生成（左軸：体調スコア、右軸：睡眠時間）
+      canvas._chartInstance = new Chart(canvas, {
+        type: "line",
+        data: {
+          labels: items.map((item) => item.label),
+          datasets: [
+            {
+              label: "体調スコア",
+              data: items.map((item) => item.condition_score),
+              borderColor: "#d79b00",
+              backgroundColor: "#ffe6cc",
+              pointRadius: 5,
+              pointHoverRadius: 8,
+              tension: 0.2,
+              yAxisID: "yScore"
+            },
+            {
+              label: "睡眠時間 (h)",
+              data: items.map((item) => item.sleep_hours),
+              borderColor: "#4a90e2",
+              backgroundColor: "rgba(74, 144, 226, 0.2)",
+              pointRadius: 5,
+              pointHoverRadius: 8,
+              tension: 0.2,
+              yAxisID: "ySleep"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          // データ点の上にカーソルが乗ったら指マーク（pointer）にする
+          onHover: (event, elements) => {
+            const targetCanvas = event.native?.target;
+            if (targetCanvas) {
+              targetCanvas.style.cursor = elements.length > 0 ? "pointer" : "default";
+            }
+          },
+          // グラフ上の点をクリックしたら、対応する edit_url へ移動する
+          onClick: (_event, elements) => {
+            if (elements.length === 0) return;
+
+            const clickedIndex = elements[0].index;
+            const targetItem = items[clickedIndex];
+
+            if (targetItem && targetItem.edit_url) {
+              if (window.Turbo && typeof window.Turbo.visit === "function") {
+                window.Turbo.visit(targetItem.edit_url);
+              } else {
+                window.location.href = targetItem.edit_url;
+              }
+            }
+          },
+          scales: {
+            yScore: {
+              type: "linear",
+              position: "left",
+              min: 0,
+              max: 5,
+              ticks: { stepSize: 1 },
+              title: { display: true, text: "体調スコア" }
+            },
+            ySleep: {
+              type: "linear",
+              position: "right",
+              min: 0,
+              max: 12,
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: "睡眠時間 (h)" }
+            }
+          }
+        }
+      });
+    }
+  </script>
+<% end %>
