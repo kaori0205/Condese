@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  recorded_date: 2026-12-14
+  time_slot: 1
+  condition_score: 1
+  sleep_hours: 1
+  memo: MyText
+
+two:
+  user: two
+  recorded_date: 2026-12-14
+  time_slot: 1
+  condition_score: 1
+  sleep_hours: 1
+  memo: MyText

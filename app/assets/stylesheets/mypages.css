@@ -65,6 +65,8 @@
 
 /* コンディション記録ボタン（薄オレンジ） */
 .mypage-record-btn {
+  display: inline-block; /* 横幅いっぱいにするなら block */
+  text-decoration: none; /* リンクの下線を消す */
   background-color: #ffe6cc;
   border: 1px solid #d79b00;
   border-radius: 12px;
@@ -77,11 +79,11 @@
 }
 
 .mypage-record-btn:hover {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .mypage-record-btn:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
 }
 
 .mypage-chart-calendar-card {

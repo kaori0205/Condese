@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "health_logs/new"
+  get "health_logs/create"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -15,5 +17,6 @@ Rails.application.routes.draw do
   devise_for :users
   root "homes#top"    # get 'top' => 'homes#top'からの差し替え
   get "mypage", to: "mypages#show"
-  resources :inquiries, only: [ :new, :create ]
+  resources :inquiries, only: [:new, :create]
+  resources :health_logs, only: [:new, :create, :index]
 end
