@@ -11,6 +11,6 @@ class CreateHealthLogs < ActiveRecord::Migration[8.1]
       t.timestamps
     end
     # 同じ日・同じ時間帯に重複登録を防ぎたい場合は以下も追加
-    add_index :health_logs, [:user_id, :recorded_date, :time_slot], unique: true
+    add_index :health_logs, [ :user_id, :recorded_date, :time_slot ], unique: true
   end
 end

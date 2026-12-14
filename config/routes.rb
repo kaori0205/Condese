@@ -17,6 +17,6 @@ Rails.application.routes.draw do
   devise_for :users
   root "homes#top"    # get 'top' => 'homes#top'からの差し替え
   get "mypage", to: "mypages#show"
-  resources :inquiries, only: [:new, :create]
-  resources :health_logs, only: [:new, :create, :index]
+  resources :inquiries, only: [ :new, :create ]
+  resources :health_logs, only: [ :new, :create, :index ]
 end
