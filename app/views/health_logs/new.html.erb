@@ -1,0 +1,32 @@
+<h2>コンディション記録</h2>
+
+<%= form_with model: @health_log, local: true do |f| %>
+  <div>
+    <%= f.label :recorded_date, "日付" %>
+    <%= f.date_field :recorded_date %>
+  </div>
+
+  <div>
+    <%= f.label :time_slot, "時間帯" %>
+    <%= f.select :time_slot, [["朝", "morning"], ["夜", "night"]] %>
+  </div>
+
+  <div>
+    <%= f.label :condition_score, "体調スコア (1〜5)" %>
+    <%= f.number_field :condition_score, in: 1..5 %>
+  </div>
+
+ <div>
+  <%= f.label :sleep_hours, "睡眠時間 (時間)" %>
+  <%= f.number_field :sleep_hours, min: 0, max: 24, step: 0.5, placeholder: "例: 6.5" %>
+ </div>
+
+  <div>
+    <%= f.label :memo, "メモ" %>
+    <%= f.text_area :memo %>
+  </div>
+
+  <div>
+    <%= f.submit "記録する" %>
+  </div>
+<% end %>

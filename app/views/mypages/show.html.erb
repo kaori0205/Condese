@@ -29,9 +29,7 @@
 
         <!-- コンディション記録ボタン（アクション） -->
         <div class="mypage-action-area">
-          <button type="button" class="mypage-record-btn">
-            コンディション記録はこちら
-          </button>
+          <%= link_to "コンディション記録はこちら", new_health_log_path, class: "mypage-record-btn" %>
         </div>
 
         <!-- カレンダー表示／記録グラフ -->

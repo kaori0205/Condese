@@ -10,7 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_055936) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_065250) do
+  create_table "health_logs", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.date "recorded_date", null: false
+    t.integer "time_slot", null: false
+    t.integer "condition_score", null: false
+    t.float "sleep_hours", null: false
+    t.text "memo"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "recorded_date", "time_slot"], name: "index_health_logs_on_user_id_and_recorded_date_and_time_slot", unique: true
+    t.index ["user_id"], name: "index_health_logs_on_user_id"
+  end
+
   create_table "inquiries", force: :cascade do |t|
     t.integer "user_id"
     t.string "email", null: false
@@ -36,5 +49,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_055936) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "health_logs", "users"
   add_foreign_key "inquiries", "users"
 end
