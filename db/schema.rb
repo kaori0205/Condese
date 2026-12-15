@@ -10,7 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_065250) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_024645) do
+  create_table "daily_quotes", force: :cascade do |t|
+    t.text "content", null: false
+    t.string "author"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "health_logs", force: :cascade do |t|
     t.integer "user_id", null: false
     t.date "recorded_date", null: false
@@ -20,6 +27,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_065250) do
     t.text "memo"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "daily_quote_id"
+    t.integer "refresh_tip_id"
+    t.index ["daily_quote_id"], name: "index_health_logs_on_daily_quote_id"
+    t.index ["refresh_tip_id"], name: "index_health_logs_on_refresh_tip_id"
     t.index ["user_id", "recorded_date", "time_slot"], name: "index_health_logs_on_user_id_and_recorded_date_and_time_slot", unique: true
     t.index ["user_id"], name: "index_health_logs_on_user_id"
   end
@@ -33,6 +44,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_065250) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_inquiries_on_user_id"
+  end
+
+  create_table "refresh_tips", force: :cascade do |t|
+    t.string "title", null: false
+    t.text "description", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|
@@ -49,6 +67,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_065250) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "health_logs", "daily_quotes"
+  add_foreign_key "health_logs", "refresh_tips"
   add_foreign_key "health_logs", "users"
   add_foreign_key "inquiries", "users"
 end
