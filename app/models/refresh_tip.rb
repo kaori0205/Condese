@@ -1,0 +1,2 @@
+class RefreshTip < ApplicationRecord
+end
