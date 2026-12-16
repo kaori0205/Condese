@@ -24,9 +24,19 @@
         <p>天気や気圧など</p>
       </div>
 
-      <%# 今日の一言エリア（今後 daily_quotes と連携する枠） %>
+      <%# 当日の朝ログに紐づく今日の一言 %>
       <div class="mypage-card mypage-daily-quote-card">
-        <p>今日の一言</p>
+        <% if @today_morning_log&.daily_quote %>
+          <div>
+            <h3>今日の一言</h3>
+            <p><%= @today_morning_log.daily_quote.content %></p>
+            <% if @today_morning_log.daily_quote.author.present? %>
+              <p>— <%= @today_morning_log.daily_quote.author %></p>
+            <% end %>
+          </div>
+        <% else %>
+          <p>朝ログを記録すると、今日の一言が表示されます。</p>
+        <% end %>
       </div>
 
       <%# コンディション新規記録画面（health_logs#new）への遷移リンク %>
@@ -77,10 +87,18 @@
       </section>
     </section>
 
-    <%# 右サイドバー（今後 refresh_tips と連携する枠） %>
+    <%# 当日の夜ログに紐づく気分転換のヒント %>
     <aside class="mypage-sidebar-column">
       <div class="mypage-card mypage-tips-card">
-        <p>ストレス解消や気分転換のヒント</p>
+        <% if @today_night_log&.refresh_tip %>
+          <div>
+            <h3>ストレス解消や気分転換のヒント</h3>
+            <h4><%= @today_night_log.refresh_tip.title %></h4>
+            <p><%= @today_night_log.refresh_tip.description %></p>
+          </div>
+        <% else %>
+          <p>夜ログを記録すると、気分転換のヒントが表示されます。</p>
+        <% end %>
       </div>
     </aside>
   </main>
