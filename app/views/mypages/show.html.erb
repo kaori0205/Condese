@@ -17,11 +17,29 @@
 
   <%# メインコンテンツ（左メインエリア + 右サイドバーの2カラム） %>
   <main class="mypage-main-wrapper">
-    <%# 左メインエリア：ウィジェット・記録ボタン・グラフ・履歴 %>
+    <%# 左メインエリア：天気・今日の一言・記録ボタン・グラフ・カレンダー履歴 %>
     <section class="mypage-primary-column">
-      <%# 天気・気圧表示エリア（今後 weather_logs と連携する枠） %>
+      <%# 天気・気圧表示エリア（当日の朝・夜） %>
       <div class="mypage-card mypage-weather-card">
-        <p>天気や気圧など</p>
+        <h3>今日の天気・気圧（<%= Date.current.strftime("%m/%d") %>）</h3>
+
+        <% if current_user.location_code.blank? %>
+          <p>地域が未設定のため、天気情報を表示できません。</p>
+        <% else %>
+          <% { "morning" => "朝", "night" => "夜" }.each do |slot_key, slot_label| %>
+            <% weather = @calendar_weather_logs[[Date.current, slot_key]] %>
+            <div class="weather-slot">
+              <strong><%= slot_label %>：</strong>
+              <% if weather.present? %>
+                <span><%= weather.weather %></span>
+                <span>/ 気温 <%= weather.temperature %>℃</span>
+                <span>/ 気圧 <%= weather.pressure %>hPa</span>
+              <% else %>
+                <span>データなし</span>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
       </div>
 
       <%# 当日の朝ログに紐づく今日の一言 %>
@@ -58,36 +76,75 @@
         <% end %>
       </section>
 
-      <%# 記録履歴一覧（各行クリックで edit_health_log_path(log) へ遷移） %>
+      <%# 記録履歴（月毎カレンダー＋天気ログ） %>
       <section class="mypage-card mypage-history">
-        <h3>記録履歴</h3>
+        <h3><%= @current_month.strftime("%Y年%m月") %> の記録カレンダー</h3>
 
-        <% if @health_logs.present? %>
-          <ul class="history-list">
-            <% @health_logs.each do |log| %>
-              <li class="history-item">
-                <%= link_to edit_health_log_path(log), class: "history-item-link" do %>
-                  <strong><%= log.recorded_date.strftime("%Y/%m/%d") %></strong>
-                  <span>（<%= log.morning? ? "朝" : "夜" %>）</span>
-                  <span>体調: <%= log.condition_score %></span>
-                  <% if log.sleep_hours.present? %>
-                    <span>/ 睡眠: <%= log.sleep_hours %>h</span>
-                  <% end %>
-                  <% if log.memo.present? %>
-                    <span>/ メモ: <%= truncate(log.memo, length: 20) %></span>
-                  <% end %>
-                  <span class="history-edit-label">[編集]</span>
+        <div class="month-navigation">
+          <%= link_to "← 前の月", mypage_path(month: @prev_month.strftime("%Y-%m")) %>
+          <%= link_to "今月", mypage_path %>
+          <%= link_to "次の月 →", mypage_path(month: @next_month.strftime("%Y-%m")) %>
+        </div>
+
+        <% start_date = @current_month.beginning_of_month.beginning_of_week(:sunday) %>
+        <% end_date   = @current_month.end_of_month.end_of_week(:sunday) %>
+
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>日</th>
+              <th>月</th>
+              <th>火</th>
+              <th>水</th>
+              <th>木</th>
+              <th>金</th>
+              <th>土</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% (start_date..end_date).each_slice(7) do |week| %>
+              <tr>
+                <% week.each do |date| %>
+                  <% in_month = (date.month == @current_month.month) %>
+                  <td class="<%= 'outside-month' unless in_month %>">
+                    <div class="calendar-day"><%= date.day %>日</div>
+
+                    <% if in_month %>
+                      <% { "morning" => "朝", "night" => "夜" }.each do |slot_key, slot_label| %>
+                        <% log     = @calendar_health_logs[[date, slot_key]] %>
+                        <% weather = @calendar_weather_logs[[date, slot_key]] %>
+
+                        <div class="calendar-slot">
+                          <span class="slot-label"><%= slot_label %></span>
+
+                          <% if weather.present? %>
+                            <span class="slot-weather">
+                              <%= weather.weather %> / <%= weather.temperature %>℃ / <%= weather.pressure %>hPa
+                            </span>
+                          <% end %>
+
+                          <% if log.present? %>
+                            <span class="slot-health">
+                              体調: <%= log.condition_score %>
+                              <% if log.sleep_hours.present? %>
+                                / 睡眠: <%= log.sleep_hours %>h
+                              <% end %>
+                              <%= link_to "[編集]", edit_health_log_path(log), class: "history-edit-link" %>
+                            </span>
+                          <% end %>
+                        </div>
+                      <% end %>
+                    <% end %>
+                  </td>
                 <% end %>
-              </li>
+              </tr>
             <% end %>
-          </ul>
-        <% else %>
-          <p>まだコンディション記録がありません。</p>
-        <% end %>
+          </tbody>
+        </table>
       </section>
     </section>
 
-    <%# 当日の夜ログに紐づく気分転換のヒント %>
+    <%# 右サイドバー：当日の夜ログに紐づく気分転換のヒント %>
     <aside class="mypage-sidebar-column">
       <div class="mypage-card mypage-tips-card">
         <% if @today_night_log&.refresh_tip %>

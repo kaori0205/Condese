@@ -12,6 +12,15 @@ class HealthLog < ApplicationRecord
   validates :condition_score, presence: true
   validates :sleep_hours, presence: true
 
+  # この健康ログに対応する天気ログを1件取得
+  def weather_log
+    WeatherLog.find_for(
+      location_code: user&.location_code,
+      target_date: recorded_date,
+      time_slot: time_slot
+    )
+  end
+
   private
 
   def assign_daily_content
