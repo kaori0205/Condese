@@ -31,6 +31,6 @@ class WeatherLog < ApplicationRecord
     range = month_date.beginning_of_month..month_date.end_of_month
 
     where(location_code: location_code, target_date: range)
-      .index_by { |log| [log.target_date, log.time_slot] }
+      .index_by { |log| [ log.target_date, log.time_slot ] }
   end
 end

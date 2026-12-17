@@ -17,7 +17,7 @@ class MypagesController < ApplicationController
     @calendar_health_logs = current_user.health_logs
                                         .includes(:daily_quote, :refresh_tip)
                                         .where(recorded_date: month_range)
-                                        .index_by { |log| [log.recorded_date, log.time_slot] }
+                                        .index_by { |log| [ log.recorded_date, log.time_slot ] }
 
     # 月毎カレンダー表示用：指定月の天気ログをまとめて取得（N+1対策）
     @calendar_weather_logs = WeatherLog.for_month(
