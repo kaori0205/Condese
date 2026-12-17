@@ -1,0 +1,181 @@
+.account-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff8e8;
+}
+
+.account-main {
+  flex: 1;
+  padding: 48px 20px;
+}
+
+.account-card {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid #e4d9c5;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(75 58 26 / 8%);
+}
+
+.account-heading {
+  margin-bottom: 32px;
+}
+
+.account-eyebrow {
+  margin-bottom: 8px;
+  color: #94702c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.account-heading h1 {
+  margin-bottom: 12px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.account-heading > p:last-child,
+.account-help,
+.account-note {
+  color: #666;
+  line-height: 1.6;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-field label,
+.account-password-fields legend {
+  font-weight: 700;
+}
+
+.account-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #b8b2a7;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+}
+
+.account-field input:focus {
+  border-color: #9c7420;
+  outline: 3px solid rgb(215 155 0 / 20%);
+}
+
+.account-help {
+  font-size: 0.88rem;
+}
+
+.account-password-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #e4d9c5;
+  border-radius: 12px;
+}
+
+.account-password-fields legend {
+  padding: 0 8px;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.account-submit {
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 1px solid #b78300;
+  border-radius: 10px;
+  background: #ffe6a3;
+  color: #333;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-submit:hover {
+  background: #ffdc7a;
+}
+
+.account-cancel {
+  color: #555;
+  text-decoration: underline;
+}
+
+.account-delete-section {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #e4d9c5;
+}
+
+.account-delete-section h2 {
+  margin-bottom: 8px;
+  color: #8b1e1e;
+  font-size: 1.1rem;
+}
+
+.account-delete-section p {
+  margin-bottom: 16px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.account-delete-button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #a52222;
+  border-radius: 8px;
+  background: #fff;
+  color: #8b1e1e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-delete-button:hover {
+  background: #fff3f3;
+}
+
+#error_explanation {
+  padding: 16px;
+  border: 1px solid #c33;
+  border-radius: 8px;
+  background: #fff3f3;
+  color: #8b1e1e;
+}
+
+#error_explanation ul {
+  margin: 8px 0 0 20px;
+}
+
+@media (max-width: 600px) {
+  .account-main {
+    padding: 24px 12px;
+  }
+
+  .account-password-fields {
+    padding: 16px;
+  }
+}

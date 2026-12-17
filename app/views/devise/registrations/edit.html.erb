@@ -1,42 +1,91 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
-
-<%= form_for(resource, as: resource_name, url: user_registration_path, html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-
-  <div class="field">
-    <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> characters minimum</em></p>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
+<% content_for :title, "アカウント情報編集 | Condese" %>
+<% content_for :head do %>
+  <%= stylesheet_link_tag "account", "data-turbo-track": "reload" %>
 <% end %>
 
-<h3>Cancel my account</h3>
+<div class="account-page">
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), mypage_path %>
+    </div>
+    <nav class="header-nav" aria-label="アカウントメニュー">
+      <ul class="nav-list">
+        <li><%= link_to "マイページへ戻る", mypage_path, class: "nav-link" %></li>
+      </ul>
+    </nav>
+  </header>
 
-<div>Unhappy? <%= button_to "Cancel my account", user_registration_path, data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
+  <main class="account-main">
+    <section class="account-card">
+      <div class="account-heading">
+        <p class="account-eyebrow">ACCOUNT SETTINGS</p>
+        <h1>アカウント情報編集</h1>
+        <p>登録情報を変更できます。変更を保存するには現在のパスワードが必要です。</p>
+      </div>
 
-<%= link_to "Back", :back %>
+      <%= form_for(resource, as: resource_name, url: user_registration_path, html: { method: :put, class: "account-form" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="account-field">
+          <%= f.label :name, "お名前" %>
+          <%= f.text_field :name, autofocus: true, autocomplete: "name", maxlength: 50, required: true %>
+        </div>
+
+        <div class="account-field">
+          <%= f.label :email, "メールアドレス" %>
+          <%= f.email_field :email, autocomplete: "email", required: true %>
+        </div>
+
+        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+          <p class="account-note">確認待ちのメールアドレス: <%= resource.unconfirmed_email %></p>
+        <% end %>
+
+        <div class="account-field">
+          <%= f.label :location_code, "地域コード（任意）" %>
+          <%= f.text_field :location_code, autocomplete: "off", maxlength: 20, aria: { describedby: "location-code-help" } %>
+          <p class="account-help" id="location-code-help">地域コードを設定すると、マイページに地域の天気情報が表示されます。</p>
+        </div>
+
+        <fieldset class="account-password-fields">
+          <legend>パスワード変更（変更する場合のみ入力）</legend>
+          <div class="account-field">
+            <%= f.label :password, "新しいパスワード" %>
+            <%= f.password_field :password, autocomplete: "new-password" %>
+            <% if @minimum_password_length %>
+              <p class="account-help"><%= @minimum_password_length %>文字以上で入力してください。</p>
+            <% end %>
+          </div>
+
+          <div class="account-field">
+            <%= f.label :password_confirmation, "新しいパスワード（確認）" %>
+            <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+          </div>
+        </fieldset>
+
+        <div class="account-field">
+          <%= f.label :current_password, "現在のパスワード" %>
+          <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
+          <p class="account-help">本人確認のため入力してください。</p>
+        </div>
+
+        <div class="account-actions">
+          <%= f.submit "変更を保存", class: "account-submit" %>
+          <%= link_to "キャンセル", mypage_path, class: "account-cancel" %>
+        </div>
+      <% end %>
+
+      <section class="account-delete-section" aria-labelledby="account-delete-heading">
+        <h2 id="account-delete-heading">アカウントの削除</h2>
+        <p>削除すると、アカウントとこれまでのコンディション記録は削除されます。この操作は取り消せません。</p>
+        <%= button_to "アカウントを削除", user_registration_path, method: :delete,
+          data: { confirm: "アカウントとコンディション記録を削除します。この操作は取り消せません。よろしいですか？",
+                  turbo_confirm: "アカウントとコンディション記録を削除します。この操作は取り消せません。よろしいですか？" },
+          class: "account-delete-button" %>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
+</div>
