@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_024645) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_044000) do
   create_table "daily_quotes", force: :cascade do |t|
     t.text "content", null: false
     t.string "author"
@@ -65,6 +65,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_024645) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+  end
+
+  create_table "weather_logs", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "location_code"
+    t.date "target_date"
+    t.integer "time_slot"
+    t.string "weather"
+    t.float "pressure"
+    t.float "temperature"
+    t.index ["location_code", "target_date", "time_slot"], name: "index_weather_logs_on_loc_date_slot", unique: true
   end
 
   add_foreign_key "health_logs", "daily_quotes"

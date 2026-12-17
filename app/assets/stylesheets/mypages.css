@@ -30,6 +30,7 @@
 /* 右サイドバー（薄紫） */
 .mypage-sidebar-column {
   flex: 1;
+  min-width: 0;
   background-color: #e1d5e7;
   padding: 28px 24px;
   display: flex;
@@ -47,11 +48,28 @@
   text-align: center;
 }
 
+/* 今日の天気・気圧カード */
 .mypage-weather-card {
   width: 60%;
   min-height: 60px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 8px;
 }
 
+.mypage-weather-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.weather-slot {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* 今日の一言カード */
 .mypage-daily-quote-card {
   width: 85%;
   min-height: 100px;
@@ -66,8 +84,8 @@
 
 /* コンディション記録ボタン（薄オレンジ） */
 .mypage-record-btn {
-  display: inline-block; /* 横幅いっぱいにするなら block */
-  text-decoration: none; /* リンクの下線を消す */
+  display: inline-block;
+  text-decoration: none;
   background-color: #ffe6cc;
   border: 1px solid #d79b00;
   border-radius: 12px;
@@ -100,15 +118,110 @@
   gap: 12px;
 }
 
+/* カレンダー・記録履歴セクション */
 .mypage-history {
   width: 100%;
   min-width: 0;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 14px;
   text-align: left;
 }
 
+.mypage-history h3 {
+  margin: 0;
+}
+
+/* 前月・今月・翌月ナビゲーション */
+.month-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.month-navigation a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: bold;
+}
+
+.month-navigation a:hover {
+  background-color: #ffe6cc;
+  border-color: #d79b00;
+}
+
+/* カレンダーテーブル */
+.calendar-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.calendar-table th,
+.calendar-table td {
+  border: 1px solid #bbb;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.calendar-table th {
+  padding: 8px 4px;
+  background-color: #fafafa;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.calendar-table td {
+  height: 112px;
+  padding: 6px;
+  font-size: 0.78rem;
+}
+
+.calendar-table td.outside-month {
+  background-color: #f0f0f0;
+  color: #999;
+}
+
+.calendar-day {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.calendar-slot {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slot-label {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+
+.slot-weather,
+.slot-health {
+  line-height: 1.35;
+}
+
+.history-edit-link {
+  margin-left: 2px;
+  font-size: 0.75rem;
+}
+
+/* グラフエリア */
 .mypage-chart-container {
   position: relative;
   width: 100%;
@@ -120,6 +233,7 @@
   display: block;
 }
 
+/* 右サイドバーのカード */
 .mypage-tips-card {
   width: 100%;
   min-height: 400px;
@@ -140,5 +254,16 @@
   .mypage-weather-card,
   .mypage-daily-quote-card {
     width: 100%;
+  }
+
+  .calendar-table {
+    table-layout: auto;
+  }
+
+  .calendar-table td {
+    height: auto;
+    min-height: 76px;
+    padding: 4px;
+    font-size: 0.72rem;
   }
 }
