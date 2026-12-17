@@ -23,6 +23,7 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".mypage-container"
     assert_select ".mypage-primary-column"
     assert_select ".mypage-sidebar-column"
+    assert_select ".header-nav a[href='#{edit_user_registration_path}']", text: "アカウント情報編集"
     assert_select 'link[rel="stylesheet"][href*="mypages"]'
   end
 
