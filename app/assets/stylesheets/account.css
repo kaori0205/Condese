@@ -57,8 +57,13 @@
 }
 
 .account-field label,
+.account-field-label,
 .account-password-fields legend {
   font-weight: 700;
+}
+
+.account-field-label {
+  margin: 0;
 }
 
 .account-field input {
@@ -79,6 +84,40 @@
 
 .account-help {
   font-size: 0.88rem;
+}
+
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.location-button,
+.location-clear-button {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #b78300;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #333;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.location-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.location-clear-button {
+  border-color: #b8b2a7;
+  background: #fff;
+  font-weight: 400;
+}
+
+.location-status:empty {
+  display: none;
 }
 
 .account-password-fields {

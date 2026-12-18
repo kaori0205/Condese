@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_17_044000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_010000) do
   create_table "daily_quotes", force: :cascade do |t|
     t.text "content", null: false
     t.string "author"
@@ -63,6 +63,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_17_044000) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "location_latitude", precision: 10, scale: 6
+    t.decimal "location_longitude", precision: 10, scale: 6
+    t.string "location_name"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end

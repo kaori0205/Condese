@@ -22,12 +22,15 @@
       <%# 天気・気圧表示エリア（当日の朝・夜） %>
       <div class="mypage-card mypage-weather-card">
         <h3>今日の天気・気圧（<%= Date.current.strftime("%m/%d") %>）</h3>
+        <% open_meteo_location_configured =
+          current_user.location_latitude.present? && current_user.location_longitude.present? %>
+        <% today_weather_present = @today_weather_logs.present? %>
 
         <% if current_user.location_code.blank? %>
           <p>地域が未設定のため、天気情報を表示できません。</p>
         <% else %>
           <% { "morning" => "朝", "night" => "夜" }.each do |slot_key, slot_label| %>
-            <% weather = @calendar_weather_logs[[Date.current, slot_key]] %>
+            <% weather = @today_weather_logs[slot_key] %>
             <div class="weather-slot">
               <strong><%= slot_label %>：</strong>
               <% if weather.present? %>
@@ -39,6 +42,14 @@
               <% end %>
             </div>
           <% end %>
+        <% end %>
+
+        <% if @weather_error.present? %>
+          <p class="weather-error" role="alert"><%= @weather_error %></p>
+        <% end %>
+
+        <% if today_weather_present && open_meteo_location_configured %>
+          <%= render "weather_attribution" %>
         <% end %>
       </div>
 
@@ -141,6 +152,10 @@
             <% end %>
           </tbody>
         </table>
+
+        <% if @calendar_weather_logs.present? && open_meteo_location_configured %>
+          <%= render "weather_attribution" %>
+        <% end %>
       </section>
     </section>
 

@@ -55,6 +55,77 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".mypage-tips-card", text: /#{Regexp.escape(tip.description)}/
   end
 
+  test "attributes displayed weather data to Open-Meteo" do
+    user = create_user
+    user.update!(location_code: "12345")
+    user.update!(
+      location_latitude: 35.6762,
+      location_longitude: 139.6503,
+      location_name: "東京都 千代田区"
+    )
+    (Date.current - 7.days..Date.current).each do |date|
+      [ :morning, :night ].each do |time_slot|
+        WeatherLog.create!(
+          location_code: user.location_code,
+          target_date: date,
+          time_slot: time_slot,
+          weather: "晴れ",
+          temperature: 20,
+          pressure: 1013
+        )
+      end
+    end
+    sign_in user
+
+    get mypage_path
+
+    assert_response :success
+    assert_select ".weather-attribution", count: 2
+    assert_select ".weather-attribution a[href='https://open-meteo.com/']", text: "Open-Meteo"
+    assert_select ".weather-attribution a[href='https://creativecommons.org/licenses/by/4.0/']", text: "CC BY 4.0"
+    assert_select ".weather-attribution", text: /天気コードを日本語化し、午前9時・午後9時の値を朝・夜の代表値として表示しています。/
+  end
+
+  test "explains when a saved location has no browser coordinates" do
+    user = create_user
+    user.update!(location_code: "unresolved")
+    sign_in user
+
+    get mypage_path
+
+    assert_response :success
+    assert_select ".weather-error[role='alert']", text: /位置情報が未設定です/
+    assert_select ".weather-attribution", count: 0
+  end
+
+  test "keeps today's weather visible while browsing another calendar month" do
+    user = create_user
+    user.update!(
+      location_code: "35.676,139.650",
+      location_latitude: 35.676,
+      location_longitude: 139.650,
+      location_name: "現在地"
+    )
+    (Date.current - 7.days..Date.current).each do |date|
+      [ :morning, :night ].each do |time_slot|
+        WeatherLog.create!(
+          location_code: user.location_code,
+          target_date: date,
+          time_slot: time_slot,
+          weather: "晴れ",
+          temperature: 20,
+          pressure: 1013
+        )
+      end
+    end
+    sign_in user
+
+    get mypage_path(month: (Date.current - 2.months).strftime("%Y-%m"))
+
+    assert_response :success
+    assert_select ".mypage-weather-card", text: /朝：\s*晴れ/
+  end
+
   test "signing out redirects to the top page and ends the session" do
     user = create_user
     post user_session_path, params: {

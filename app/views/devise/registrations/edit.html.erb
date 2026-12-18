@@ -40,10 +40,22 @@
           <p class="account-note">確認待ちのメールアドレス: <%= resource.unconfirmed_email %></p>
         <% end %>
 
-        <div class="account-field">
-          <%= f.label :location_code, "地域コード（任意）" %>
-          <%= f.text_field :location_code, autocomplete: "off", maxlength: 20, aria: { describedby: "location-code-help" } %>
-          <p class="account-help" id="location-code-help">地域コードを設定すると、マイページに地域の天気情報が表示されます。</p>
+        <div class="account-field" data-controller="location">
+          <p class="account-field-label">天気表示地域（任意）</p>
+          <%= f.hidden_field :location_code, data: { location_target: "code" } %>
+          <%= f.hidden_field :location_latitude, data: { location_target: "latitude" } %>
+          <%= f.hidden_field :location_longitude, data: { location_target: "longitude" } %>
+          <% if resource.location_name.present? %>
+            <p class="account-help">設定中の地域: <%= resource.location_name %>（緯度・経度は小数第3位まで保存）</p>
+          <% elsif resource.location_code.present? %>
+            <p class="account-help">以前の地域設定は座標に変換できません。天気情報を利用するには「現在地を取得」から設定し直してください。</p>
+          <% end %>
+          <p class="account-help" id="location-code-help">「現在地を取得」を押すとブラウザーが位置情報の許可を求めます。取得した座標は約100m単位に丸めて保存し、天気情報の取得時にOpen-Meteoへ送信します。位置情報を使うにはHTTPS接続が必要です。</p>
+          <div class="location-actions">
+            <button type="button" class="location-button" data-action="location#request" data-location-target="requestButton">現在地を取得</button>
+            <button type="button" class="location-clear-button" data-action="location#clear">地域設定を解除</button>
+          </div>
+          <p class="account-help location-status" aria-live="polite" data-location-target="status"></p>
         </div>
 
         <fieldset class="account-password-fields">
