@@ -19,7 +19,8 @@ class UserRegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", "アカウント情報編集"
     assert_select "input[name='user[name]'][value='Test User']"
     assert_select "input[name='user[email]'][value='test@example.com']"
-    assert_select "input[name='user[location_code]']"
+    assert_select "input[type='hidden'][name='user[location_code]']"
+    assert_select "button[data-action='location#request']", text: "現在地を取得"
     assert_select 'link[rel="stylesheet"][href*="account"]'
     assert_select "h2#account-delete-heading", "アカウントの削除"
     assert_select "form[action='#{user_registration_path}'] button.account-delete-button[data-turbo-confirm]"
@@ -33,7 +34,9 @@ class UserRegistrationsControllerTest < ActionDispatch::IntegrationTest
       user: {
         name: "Updated User",
         email: "updated@example.com",
-        location_code: "12345",
+        location_code: "35.676,139.650",
+        location_latitude: "35.676222",
+        location_longitude: "139.650333",
         current_password: "password123"
       }
     }
@@ -41,7 +44,79 @@ class UserRegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to mypage_path
     assert_equal "Updated User", user.reload.name
     assert_equal "updated@example.com", user.email
-    assert_equal "12345", user.location_code
+    assert_match(/\A[0-9a-f]{20}\z/, user.location_code)
+    assert_equal 35.676, user.location_latitude.to_f
+    assert_equal 139.650, user.location_longitude.to_f
+    assert_equal "現在地", user.location_name
+  end
+
+  test "rejects invalid coordinates when setting a weather location" do
+    user = create_user
+    sign_in user
+
+    put user_registration_path, params: {
+      user: {
+        name: user.name,
+        email: user.email,
+        location_code: "999.000,139.000",
+        location_latitude: "999",
+        location_longitude: "139",
+        current_password: "password123"
+      }
+    }
+
+    assert_response :unprocessable_entity
+    assert_nil user.reload.location_code
+    assert_select "#error_explanation", text: /位置情報を取得してから保存してください/
+  end
+
+  test "clears the saved weather location" do
+    user = create_user
+    user.update!(
+      location_code: "35.676,139.650",
+      location_latitude: 35.676,
+      location_longitude: 139.650,
+      location_name: "現在地"
+    )
+    sign_in user
+
+    put user_registration_path, params: {
+      user: {
+        name: user.name,
+        email: user.email,
+        location_code: "",
+        location_latitude: "",
+        location_longitude: "",
+        current_password: "password123"
+      }
+    }
+
+    assert_redirected_to mypage_path
+    assert_nil user.reload.location_code
+    assert_nil user.location_latitude
+    assert_nil user.location_longitude
+    assert_nil user.location_name
+  end
+
+  test "allows account updates for a legacy location without coordinates" do
+    user = create_user
+    user.update!(location_code: "12345")
+    sign_in user
+
+    put user_registration_path, params: {
+      user: {
+        name: "Updated User",
+        email: user.email,
+        location_code: "12345",
+        location_latitude: "",
+        location_longitude: "",
+        current_password: "password123"
+      }
+    }
+
+    assert_redirected_to mypage_path
+    assert_equal "12345", user.reload.location_code
+    assert_nil user.location_latitude
   end
 
   test "does not update account details with an incorrect current password" do

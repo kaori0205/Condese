@@ -69,6 +69,20 @@
   line-height: 1.5;
 }
 
+.weather-attribution {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.weather-error {
+  margin: 4px 0 0;
+  color: #a12622;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 /* 今日の一言カード */
 .mypage-daily-quote-card {
   width: 85%;

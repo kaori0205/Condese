@@ -9,4 +9,6 @@ class User < ApplicationRecord
 
   validates :name, presence: true, length: { maximum: 50 }
   validates :location_code, length: { maximum: 20 }, allow_blank: true
+  validates :location_latitude, numericality: { in: -90..90 }, allow_nil: true
+  validates :location_longitude, numericality: { in: -180..180 }, allow_nil: true
 end

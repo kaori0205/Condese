@@ -13,6 +13,18 @@ class MypagesController < ApplicationController
     @prev_month = @current_month.prev_month
     @next_month = @current_month.next_month
 
+    @weather_error = nil
+    if current_user.location_code.present?
+      begin
+        ::OpenMeteo::WeatherSync.new(current_user).call(month: @current_month)
+      rescue ::OpenMeteo::LocationNotConfigured
+        @weather_error = "位置情報が未設定です。アカウント設定で現在地を取得してください。"
+      rescue ::OpenMeteo::Error => error
+        Rails.logger.warn("Open-Meteo sync failed for user_id=#{current_user.id}: #{error.class}")
+        @weather_error = "天気情報を更新できませんでした。保存済みデータがあれば表示しています。"
+      end
+    end
+
     # 月毎カレンダー表示用：指定月のログをまとめて取得し、[日付, 時間帯] をキーにする
     @calendar_health_logs = current_user.health_logs
                                         .includes(:daily_quote, :refresh_tip)
@@ -23,6 +35,10 @@ class MypagesController < ApplicationController
     @calendar_weather_logs = WeatherLog.for_month(
       location_code: current_user.location_code,
       month_date: @current_month
+    )
+    @today_weather_logs = WeatherLog.for_day(
+      location_code: current_user.location_code,
+      target_date: Date.current
     )
 
     # グラフ表示用（古い順＝左から右へ時系列で並ぶようにする）
