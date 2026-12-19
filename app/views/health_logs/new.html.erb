@@ -1,32 +1,72 @@
-<h2>コンディション記録</h2>
-
-<%= form_with model: @health_log, local: true do |f| %>
-  <div>
-    <%= f.label :recorded_date, "日付" %>
-    <%= f.date_field :recorded_date %>
-  </div>
-
-  <div>
-    <%= f.label :time_slot, "時間帯" %>
-    <%= f.select :time_slot, [["朝", "morning"], ["夜", "night"]] %>
-  </div>
-
-  <div>
-    <%= f.label :condition_score, "体調スコア (1〜5)" %>
-    <%= f.number_field :condition_score, in: 1..5 %>
-  </div>
-
- <div>
-  <%= f.label :sleep_hours, "睡眠時間 (時間)" %>
-  <%= f.number_field :sleep_hours, min: 0, max: 24, step: 0.5, placeholder: "例: 6.5" %>
- </div>
-
-  <div>
-    <%= f.label :memo, "メモ" %>
-    <%= f.text_area :memo %>
-  </div>
-
-  <div>
-    <%= f.submit "記録する" %>
-  </div>
+<% content_for :title, "コンディション記録 | Condese" %>
+<% content_for :head do %>
+  <%= stylesheet_link_tag "form_pages", "data-turbo-track": "reload" %>
 <% end %>
+
+<div class="form-page">
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+    </div>
+    <nav class="header-nav" aria-label="ページメニュー">
+      <ul class="nav-list">
+        <li><%= link_to "マイページへ戻る", mypage_path, class: "nav-link" %></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-page-main">
+    <section class="form-page-card">
+      <div class="form-page-heading">
+        <h1>コンディション記録</h1>
+        <p>その日の体調や睡眠時間を記録し、自分の状態を振り返りましょう。</p>
+      </div>
+
+      <%= form_with model: @health_log, local: true, html: { class: "form-page-form" } do |f| %>
+        <% if @health_log.errors.any? %>
+          <div id="error_explanation" role="alert">
+            <h2><%= @health_log.errors.count %>件のエラーがあります。</h2>
+            <ul>
+              <% @health_log.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="form-page-field">
+          <%= f.label :recorded_date, "日付" %>
+          <%= f.date_field :recorded_date, required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :time_slot, "時間帯" %>
+          <%= f.select :time_slot, [["朝", "morning"], ["夜", "night"]], {}, required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :condition_score, "体調スコア（1〜5）" %>
+          <%= f.number_field :condition_score, min: 1, max: 5, placeholder: "例：4", required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :sleep_hours, "睡眠時間（時間）" %>
+          <%= f.number_field :sleep_hours, min: 0, max: 24, step: 0.5, placeholder: "例：6.5", required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :memo, "メモ" %>
+          <%= f.text_area :memo, rows: 5, placeholder: "気になることや体調の変化を記録できます" %>
+        </div>
+
+        <div class="form-page-actions">
+          <%= f.submit "記録する", class: "form-page-submit" %>
+        </div>
+      <% end %>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
+</div>
