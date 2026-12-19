@@ -1,25 +1,50 @@
-<h2>Change your password</h2>
-
-<%= form_for(resource, as: resource_name, url: user_password_path, html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-  <%= f.hidden_field :reset_password_token %>
-
-  <div class="field">
-    <p><%= f.label :password, "New password" %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autofocus: true, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation, "Confirm new password" %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Change my password" %>
-  </div>
+<% content_for :title, "新しいパスワードの設定 | Condese" %>
+<% content_for :head do %>
+  <%= stylesheet_link_tag "form_pages", "data-turbo-track": "reload" %>
 <% end %>
 
-<%= render "devise/shared/links" %>
+<div class="form-page">
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+    </div>
+  </header>
+
+  <main class="form-page-main">
+    <section class="form-page-card">
+      <div class="form-page-heading">
+        <p class="form-page-eyebrow">アカウントサポート</p>
+        <h1>新しいパスワードの設定</h1>
+        <p>新しいパスワードを入力してください。</p>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: user_password_path, html: { method: :put, class: "form-page-form" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+        <%= f.hidden_field :reset_password_token %>
+
+        <div class="form-page-field">
+          <%= f.label :password, "新しいパスワード" %>
+          <% if @minimum_password_length %>
+            <p class="form-page-help"><%= @minimum_password_length %>文字以上で入力してください。</p>
+          <% end %>
+          <%= f.password_field :password, autofocus: true, autocomplete: "new-password", required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :password_confirmation, "新しいパスワード（確認）" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+        </div>
+
+        <div class="form-page-actions">
+          <%= f.submit "パスワードを変更", class: "form-page-submit" %>
+        </div>
+      <% end %>
+
+      <%= render "devise/shared/links" %>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
+</div>

@@ -1,40 +1,63 @@
-<div class="inquiry-container">
-  <h1>お問い合わせ</h1>
-  <p>サービスに関するご質問や不具合のご報告など、お気軽にお問い合わせください。</p>
+<% content_for :title, "お問い合わせ | Condese" %>
+<% content_for :head do %>
+  <%= stylesheet_link_tag "form_pages", "data-turbo-track": "reload" %>
+<% end %>
 
-  <%= form_with model: @inquiry, local: true do |f| %>
-    <% if @inquiry.errors.any? %>
-      <div class="error-messages">
-        <h2><%= @inquiry.errors.count %>件のエラーがあります：</h2>
-        <ul>
-          <% @inquiry.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
+<div class="form-page">
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+    </div>
+    <nav class="header-nav" aria-label="ページメニュー">
+      <ul class="nav-list">
+        <li><%= link_to "トップページへ戻る", root_path, class: "nav-link" %></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-page-main">
+    <section class="form-page-card">
+      <div class="form-page-heading">
+        <p class="form-page-eyebrow">ご意見・ご質問</p>
+        <h1>お問い合わせ</h1>
+        <p>サービスに関するご質問や不具合のご報告など、お気軽にお問い合わせください。</p>
       </div>
-    <% end %>
 
-    <div class="field">
-      <%= f.label :email, "メールアドレス（必須）" %><br>
-      <%= f.email_field :email, placeholder: "example@email.com", required: true %>
-    </div>
+      <%= form_with model: @inquiry, local: true, html: { class: "form-page-form" } do |f| %>
+        <% if @inquiry.errors.any? %>
+          <div id="error_explanation" role="alert">
+            <h2><%= @inquiry.errors.count %>件のエラーがあります。</h2>
+            <ul>
+              <% @inquiry.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
 
-    <div class="field">
-      <%= f.label :subject, "件名（必須）" %><br>
-      <%= f.text_field :subject, placeholder: "例：体調記録の入力方法について", required: true %>
-    </div>
+        <div class="form-page-field">
+          <%= f.label :email, "メールアドレス（必須）" %>
+          <%= f.email_field :email, placeholder: "example@email.com", required: true %>
+        </div>
 
-    <div class="field">
-      <%= f.label :body, "お問い合わせ内容（必須）" %><br>
-      <%= f.text_area :body, rows: 6, placeholder: "具体的な内容をご記入ください", required: true %>
-    </div>
+        <div class="form-page-field">
+          <%= f.label :subject, "件名（必須）" %>
+          <%= f.text_field :subject, placeholder: "例：体調記録の入力方法について", required: true %>
+        </div>
 
-    <div class="actions">
-      <%= f.submit "送信する" %>
-    </div>
-  <% end %>
+        <div class="form-page-field">
+          <%= f.label :body, "お問い合わせ内容（必須）" %>
+          <%= f.text_area :body, rows: 6, placeholder: "具体的な内容をご記入ください", required: true %>
+        </div>
 
-  <div class="back-link">
-    <%= link_to "トップページへ戻る", root_path %>
-  </div>
+        <div class="form-page-actions">
+          <%= f.submit "送信する", class: "form-page-submit" %>
+        </div>
+      <% end %>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
 </div>

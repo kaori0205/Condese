@@ -3,6 +3,88 @@ require "test_helper"
 class UserRegistrationsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test "shows the Japanese sign-up form with location setup" do
+    get new_user_registration_path
+
+    assert_response :success
+    assert_select "h1", "新規登録"
+    assert_select "input[name='user[name]']"
+    assert_select "input[name='user[location_latitude]']"
+    assert_select "input[name='user[location_longitude]']"
+    assert_select "button[data-action='location#request']", text: "現在地を取得"
+    assert_select "input[type='submit'][value='アカウントを作成']"
+    assert_select 'link[rel="stylesheet"][href*="form_pages"]'
+    assert_select 'link[rel="stylesheet"][href*="account"]'
+  end
+
+  test "creates an account with the submitted weather location" do
+    assert_difference("User.count", 1) do
+      post user_registration_path, params: {
+        user: {
+          name: "Location User",
+          email: "location@example.com",
+          password: "password123",
+          password_confirmation: "password123",
+          location_latitude: "35.676222",
+          location_longitude: "139.650333"
+        }
+      }
+    end
+
+    user = User.find_by!(email: "location@example.com")
+    assert_redirected_to mypage_path
+    assert_match(/\A[0-9a-f]{20}\z/, user.location_code)
+    assert_equal 35.676, user.location_latitude.to_f
+    assert_equal 139.650, user.location_longitude.to_f
+    assert_equal "現在地", user.location_name
+  end
+
+  test "rejects invalid coordinates during sign-up" do
+    assert_no_difference("User.count") do
+      post user_registration_path, params: {
+        user: {
+          name: "Invalid Location User",
+          email: "invalid-location@example.com",
+          password: "password123",
+          password_confirmation: "password123",
+          location_latitude: "91",
+          location_longitude: "139"
+        }
+      }
+    end
+
+    assert_response :unprocessable_entity
+    assert_select "#error_explanation", text: /位置情報を取得してから保存してください/
+  end
+
+  test "shows the Japanese login form" do
+    get new_user_session_path
+
+    assert_response :success
+    assert_select "h1", "ログイン"
+    assert_select "input[type='submit'][value='ログイン']"
+    assert_select 'link[rel="stylesheet"][href*="form_pages"]'
+    assert_select 'link[rel="stylesheet"][href*="account"]'
+  end
+
+  test "shows the password reset form in Japanese" do
+    get new_user_password_path
+
+    assert_response :success
+    assert_select "h1", "パスワード再設定"
+    assert_select "input[type='submit'][value='再設定メールを送信']"
+    assert_select 'link[rel="stylesheet"][href*="form_pages"]'
+    assert_select 'link[rel="stylesheet"][href*="account"]', count: 0
+  end
+
+  test "uses Japanese translations for Devise and validation errors" do
+    assert_equal :ja, I18n.default_locale
+    assert_equal "お名前", I18n.t("activerecord.attributes.user.name")
+    assert_equal "を入力してください", I18n.t("errors.messages.blank")
+    assert_match "またはパスワードが違います。",
+      I18n.t("devise.failure.invalid", authentication_keys: "メールアドレス")
+  end
+
   test "redirects unauthenticated visitors away from account editing" do
     get edit_user_registration_path
 
@@ -16,11 +98,12 @@ class UserRegistrationsControllerTest < ActionDispatch::IntegrationTest
     get edit_user_registration_path
 
     assert_response :success
-    assert_select "h1", "アカウント情報編集"
+    assert_select "h1", "アカウント設定"
     assert_select "input[name='user[name]'][value='Test User']"
     assert_select "input[name='user[email]'][value='test@example.com']"
     assert_select "input[type='hidden'][name='user[location_code]']"
     assert_select "button[data-action='location#request']", text: "現在地を取得"
+    assert_select 'link[rel="stylesheet"][href*="form_pages"]'
     assert_select 'link[rel="stylesheet"][href*="account"]'
     assert_select "h2#account-delete-heading", "アカウントの削除"
     assert_select "form[action='#{user_registration_path}'] button.account-delete-button[data-turbo-confirm]"

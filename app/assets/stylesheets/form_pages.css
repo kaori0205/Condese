@@ -1,0 +1,146 @@
+.form-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff8e8;
+}
+
+.form-page-main {
+  flex: 1;
+  padding: 48px 20px;
+}
+
+.form-page-card {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid #e4d9c5;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(75 58 26 / 8%);
+}
+
+.form-page-heading {
+  margin-bottom: 32px;
+}
+
+.form-page-eyebrow {
+  margin-bottom: 8px;
+  color: #94702c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.form-page-heading h1 {
+  margin-bottom: 12px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.form-page-heading > p:last-child,
+.form-page-help,
+.form-page-note {
+  color: #666;
+  line-height: 1.6;
+}
+
+.form-page-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-page-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-page-field label,
+.form-page-field-label {
+  font-weight: 700;
+}
+
+.form-page-field-label {
+  margin: 0;
+}
+
+.form-page-field input,
+.form-page-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #b8b2a7;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+}
+
+.form-page-field textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.form-page-field input:focus,
+.form-page-field textarea:focus {
+  border-color: #9c7420;
+  outline: 3px solid rgb(215 155 0 / 20%);
+}
+
+.form-page-field input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+  padding: 0;
+}
+
+.form-page-help {
+  font-size: 0.88rem;
+}
+
+.form-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.form-page-submit {
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 1px solid #b78300;
+  border-radius: 10px;
+  background: #ffe6a3;
+  color: #333;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-page-submit:hover {
+  background: #ffdc7a;
+}
+
+.form-page-cancel {
+  color: #555;
+  text-decoration: underline;
+}
+
+#error_explanation {
+  padding: 16px;
+  border: 1px solid #c33;
+  border-radius: 8px;
+  background: #fff3f3;
+  color: #8b1e1e;
+}
+
+#error_explanation ul {
+  margin: 8px 0 0 20px;
+}
+
+@media (max-width: 600px) {
+  .form-page-main {
+    padding: 24px 12px;
+  }
+}

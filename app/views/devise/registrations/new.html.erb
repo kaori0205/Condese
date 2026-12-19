@@ -1,34 +1,75 @@
-<h2>Sign up</h2>
-
-<%= form_for(resource, as: resource_name, url: user_registration_path) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-<div class="field">
-    <%= f.label :name %><br />
-    <%= f.text_field :name, autofocus: true %>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
+<% content_for :title, "新規登録 | Condese" %>
+<% content_for :head do %>
+  <%= stylesheet_link_tag "form_pages", "account", "data-turbo-track": "reload" %>
 <% end %>
 
-<%= render "devise/shared/links" %>
+<div class="form-page">
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+    </div>
+    <nav class="header-nav" aria-label="アカウントメニュー">
+      <ul class="nav-list">
+        <li><%= link_to "ログイン", new_user_session_path, class: "nav-link" %></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-page-main">
+    <section class="form-page-card">
+      <div class="form-page-heading">
+        <p class="form-page-eyebrow">CONDESEへようこそ</p>
+        <h1>新規登録</h1>
+        <p>アカウントを作成して、日々のコンディションを記録しましょう。</p>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: user_registration_path, html: { class: "form-page-form" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="form-page-field">
+          <%= f.label :name, "お名前" %>
+          <%= f.text_field :name, autofocus: true, autocomplete: "name", maxlength: 50, required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :email, "メールアドレス" %>
+          <%= f.email_field :email, autocomplete: "email", required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :password, "パスワード" %>
+          <% if @minimum_password_length %>
+            <p class="form-page-help"><%= @minimum_password_length %>文字以上で入力してください。</p>
+          <% end %>
+          <%= f.password_field :password, autocomplete: "new-password", required: true %>
+        </div>
+
+        <div class="form-page-field">
+          <%= f.label :password_confirmation, "パスワード（確認）" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+        </div>
+
+        <div class="form-page-field" data-controller="location">
+          <p class="form-page-field-label">天気表示地域（任意）</p>
+          <%= f.hidden_field :location_latitude, data: { location_target: "latitude" } %>
+          <%= f.hidden_field :location_longitude, data: { location_target: "longitude" } %>
+          <p class="form-page-help">現在地を設定すると、マイページに地域の天気情報を表示できます。位置情報を使うにはHTTPS接続が必要です。取得した座標は約100m単位に丸めて保存し、天気情報の取得時にOpen-Meteoへ送信します。</p>
+          <div class="location-actions">
+            <button type="button" class="location-button" data-action="location#request" data-location-target="requestButton">現在地を取得</button>
+          </div>
+          <p class="form-page-help location-status" aria-live="polite" data-location-target="status"></p>
+        </div>
+
+        <div class="form-page-actions">
+          <%= f.submit "アカウントを作成", class: "form-page-submit" %>
+        </div>
+      <% end %>
+
+      <%= render "devise/shared/links" %>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
+</div>

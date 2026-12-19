@@ -1,3 +1,7 @@
+<% content_for :head do %>
+  <%= stylesheet_link_tag "homes", "data-turbo-track": "reload" %>
+<% end %>
+
 <div class="wrapper">
   <!-- 1. ヘッダー -->
   <header class="header">
@@ -6,8 +10,12 @@
     </div>
     <nav class="header-nav">
       <ul class="nav-list">
-        <li><%= link_to "新規登録", "#", class: "nav-link" %></li>
-        <li><%= link_to "ログイン", "#", class: "nav-link" %></li>
+        <% if user_signed_in? %>
+          <li><%= link_to "マイページ", mypage_path, class: "nav-link" %></li>
+        <% else %>
+          <li><%= link_to "新規登録", new_user_registration_path, class: "nav-link" %></li>
+          <li><%= link_to "ログイン", new_user_session_path, class: "nav-link" %></li>
+        <% end %>
       </ul>
     </nav>
   </header>
@@ -19,7 +27,7 @@
     <!-- 3. サイト説明エリア -->
     <section class="site-description-section">
       <div class="site-description-box">
-        <h3>状態（Condition）をぎゅっと凝縮して（Condense）気楽に整える（Ease）</h3>
+        <h3>状態をぎゅっと凝縮して、気楽に整える。</h3>
       </div>
     </section>
 

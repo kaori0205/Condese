@@ -11,4 +11,13 @@ class User < ApplicationRecord
   validates :location_code, length: { maximum: 20 }, allow_blank: true
   validates :location_latitude, numericality: { in: -90..90 }, allow_nil: true
   validates :location_longitude, numericality: { in: -180..180 }, allow_nil: true
+  validate :location_coordinates_are_valid
+
+  attr_accessor :location_coordinates_invalid
+
+  private
+
+  def location_coordinates_are_valid
+    errors.add(:location_code, "位置情報を取得してから保存してください。") if location_coordinates_invalid
+  end
 end

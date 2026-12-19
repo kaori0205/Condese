@@ -1,0 +1,27 @@
+ja:
+  activerecord:
+    models:
+      health_log: コンディション記録
+      inquiry: お問い合わせ
+      user: ユーザー
+    attributes:
+      health_log:
+        recorded_date: 記録日
+        time_slot: 時間帯
+        condition_score: 体調スコア
+        sleep_hours: 睡眠時間
+        memo: メモ
+      inquiry:
+        email: メールアドレス
+        subject: 件名
+        body: お問い合わせ内容
+      user:
+        name: お名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        current_password: 現在のパスワード
+        remember_me: ログイン状態を保持する
+        location_code: 天気表示地域
+        location_latitude: 緯度
+        location_longitude: 経度
