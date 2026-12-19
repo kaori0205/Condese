@@ -4,6 +4,33 @@ module Users
   class RegistrationsController < Devise::RegistrationsController
     protected
 
+    def build_resource(sign_up_params = nil)
+      super.tap do |resource|
+        next unless sign_up_params
+
+        latitude_input = sign_up_params[:location_latitude]
+        longitude_input = sign_up_params[:location_longitude]
+        next if latitude_input.blank? && longitude_input.blank?
+
+        begin
+          latitude = Float(latitude_input)
+          longitude = Float(longitude_input)
+        rescue ArgumentError, TypeError
+          resource.location_coordinates_invalid = true
+          next
+        end
+
+        unless valid_coordinates?(latitude, longitude)
+          resource.location_coordinates_invalid = true
+          next
+        end
+
+        resource.location_code = SecureRandom.hex(10)
+        resource.location_latitude = latitude.round(3)
+        resource.location_longitude = longitude.round(3)
+        resource.location_name = "現在地"
+      end
+    end
     def update_resource(resource, params)
       if params.key?(:location_code)
         if params[:location_code].blank?

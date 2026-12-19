@@ -1,9 +1,9 @@
-<% content_for :title, "アカウント情報編集 | Condese" %>
+<% content_for :title, "アカウント設定 | Condese" %>
 <% content_for :head do %>
-  <%= stylesheet_link_tag "account", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "form_pages", "account", "data-turbo-track": "reload" %>
 <% end %>
 
-<div class="account-page">
+<div class="form-page">
   <header class="header">
     <div class="header-logo">
       <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), mypage_path %>
@@ -15,74 +15,73 @@
     </nav>
   </header>
 
-  <main class="account-main">
-    <section class="account-card">
-      <div class="account-heading">
-        <p class="account-eyebrow">ACCOUNT SETTINGS</p>
-        <h1>アカウント情報編集</h1>
+  <main class="form-page-main">
+    <section class="form-page-card">
+      <div class="form-page-heading">
+        <h1>アカウント設定</h1>
         <p>登録情報を変更できます。変更を保存するには現在のパスワードが必要です。</p>
       </div>
 
-      <%= form_for(resource, as: resource_name, url: user_registration_path, html: { method: :put, class: "account-form" }) do |f| %>
+      <%= form_for(resource, as: resource_name, url: user_registration_path, html: { method: :put, class: "form-page-form" }) do |f| %>
         <%= render "devise/shared/error_messages", resource: resource %>
 
-        <div class="account-field">
+        <div class="form-page-field">
           <%= f.label :name, "お名前" %>
           <%= f.text_field :name, autofocus: true, autocomplete: "name", maxlength: 50, required: true %>
         </div>
 
-        <div class="account-field">
+        <div class="form-page-field">
           <%= f.label :email, "メールアドレス" %>
           <%= f.email_field :email, autocomplete: "email", required: true %>
         </div>
 
         <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-          <p class="account-note">確認待ちのメールアドレス: <%= resource.unconfirmed_email %></p>
+          <p class="form-page-note">確認待ちのメールアドレス: <%= resource.unconfirmed_email %></p>
         <% end %>
 
-        <div class="account-field" data-controller="location">
-          <p class="account-field-label">天気表示地域（任意）</p>
+        <div class="form-page-field" data-controller="location">
+          <p class="form-page-field-label">天気表示地域（任意）</p>
           <%= f.hidden_field :location_code, data: { location_target: "code" } %>
           <%= f.hidden_field :location_latitude, data: { location_target: "latitude" } %>
           <%= f.hidden_field :location_longitude, data: { location_target: "longitude" } %>
           <% if resource.location_name.present? %>
-            <p class="account-help">設定中の地域: <%= resource.location_name %>（緯度・経度は小数第3位まで保存）</p>
+            <p class="form-page-help">設定中の地域: <%= resource.location_name %>（緯度・経度は小数第3位まで保存）</p>
           <% elsif resource.location_code.present? %>
-            <p class="account-help">以前の地域設定は座標に変換できません。天気情報を利用するには「現在地を取得」から設定し直してください。</p>
+            <p class="form-page-help">以前の地域設定は座標に変換できません。天気情報を利用するには「現在地を取得」から設定し直してください。</p>
           <% end %>
-          <p class="account-help" id="location-code-help">「現在地を取得」を押すとブラウザーが位置情報の許可を求めます。取得した座標は約100m単位に丸めて保存し、天気情報の取得時にOpen-Meteoへ送信します。位置情報を使うにはHTTPS接続が必要です。</p>
+          <p class="form-page-help" id="location-code-help">「現在地を取得」を押すとブラウザーが位置情報の許可を求めます。取得した座標は約100m単位に丸めて保存し、天気情報の取得時にOpen-Meteoへ送信します。位置情報を使うにはHTTPS接続が必要です。</p>
           <div class="location-actions">
             <button type="button" class="location-button" data-action="location#request" data-location-target="requestButton">現在地を取得</button>
             <button type="button" class="location-clear-button" data-action="location#clear">地域設定を解除</button>
           </div>
-          <p class="account-help location-status" aria-live="polite" data-location-target="status"></p>
+          <p class="form-page-help location-status" aria-live="polite" data-location-target="status"></p>
         </div>
 
         <fieldset class="account-password-fields">
           <legend>パスワード変更（変更する場合のみ入力）</legend>
-          <div class="account-field">
+          <div class="form-page-field">
             <%= f.label :password, "新しいパスワード" %>
             <%= f.password_field :password, autocomplete: "new-password" %>
             <% if @minimum_password_length %>
-              <p class="account-help"><%= @minimum_password_length %>文字以上で入力してください。</p>
+              <p class="form-page-help"><%= @minimum_password_length %>文字以上で入力してください。</p>
             <% end %>
           </div>
 
-          <div class="account-field">
+          <div class="form-page-field">
             <%= f.label :password_confirmation, "新しいパスワード（確認）" %>
             <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
           </div>
         </fieldset>
 
-        <div class="account-field">
+        <div class="form-page-field">
           <%= f.label :current_password, "現在のパスワード" %>
           <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
-          <p class="account-help">本人確認のため入力してください。</p>
+          <p class="form-page-help">本人確認のため入力してください。</p>
         </div>
 
-        <div class="account-actions">
-          <%= f.submit "変更を保存", class: "account-submit" %>
-          <%= link_to "キャンセル", mypage_path, class: "account-cancel" %>
+        <div class="form-page-actions">
+          <%= f.submit "変更を保存", class: "form-page-submit" %>
+          <%= link_to "キャンセル", mypage_path, class: "form-page-cancel" %>
         </div>
       <% end %>
 

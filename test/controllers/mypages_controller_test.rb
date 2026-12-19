@@ -23,8 +23,11 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".mypage-container"
     assert_select ".mypage-primary-column"
     assert_select ".mypage-sidebar-column"
-    assert_select ".header-nav a[href='#{edit_user_registration_path}']", text: "アカウント情報編集"
+    assert_select ".header-nav a[href='#{edit_user_registration_path}']", text: "アカウント設定"
+    assert_select ".header-nav form.button_to button.nav-link", text: "ログアウト"
     assert_select 'link[rel="stylesheet"][href*="mypages"]'
+    assert_select 'link[rel="stylesheet"][href*="homes"]', count: 0
+    assert_select 'link[rel="stylesheet"][href*="account"]', count: 0
   end
 
   test "shows the quote and tip linked to today's morning and night logs" do
