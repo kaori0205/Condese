@@ -66,6 +66,7 @@
 }
 
 .form-page-field input,
+.form-page-field select,
 .form-page-field textarea {
   width: 100%;
   min-height: 46px;
@@ -83,6 +84,7 @@
 }
 
 .form-page-field input:focus,
+.form-page-field select:focus,
 .form-page-field textarea:focus {
   border-color: #9c7420;
   outline: 3px solid rgb(215 155 0 / 20%);
