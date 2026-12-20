@@ -58,6 +58,46 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".mypage-tips-card", text: /#{Regexp.escape(tip.description)}/
   end
 
+  test "shows direct morning and night recording actions and visual weather summaries" do
+    user = create_user
+    user.update!(location_code: "12345")
+    WeatherLog.create!(
+      location_code: user.location_code,
+      target_date: Date.current,
+      time_slot: :morning,
+      weather: "晴れ",
+      temperature: 20,
+      pressure: 1013
+    )
+    sign_in user
+
+    get mypage_path
+
+    assert_response :success
+    assert_select "a[href='#{new_health_log_path(time_slot: :morning)}']", text: "朝の記録をつける"
+    assert_select "a[href='#{new_health_log_path(time_slot: :night)}']", text: "夜の記録をつける"
+    assert_select ".weather-icon", text: "☀️"
+    assert_select ".weather-condition", text: "晴れ"
+    assert_select ".weather-context", text: /参考情報/
+  end
+
+  test "calendar offers separate links to view and edit each saved health log" do
+    user = create_user
+    log = user.health_logs.create!(
+      recorded_date: Date.current,
+      time_slot: :morning,
+      condition_score: 3,
+      sleep_hours: 7
+    )
+    sign_in user
+
+    get mypage_path
+
+    assert_response :success
+    assert_select ".calendar-log-actions a[href='#{health_log_path(log)}']", text: "記録を見る"
+    assert_select ".calendar-log-actions a[href='#{edit_health_log_path(log)}']", text: "編集する"
+  end
+
   test "attributes displayed weather data to Open-Meteo" do
     user = create_user
     user.update!(location_code: "12345")
@@ -126,7 +166,7 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     get mypage_path(month: (Date.current - 2.months).strftime("%Y-%m"))
 
     assert_response :success
-    assert_select ".mypage-weather-card", text: /朝：\s*晴れ/
+    assert_select ".weather-slot", text: /朝.*晴れ/
   end
 
   test "signing out redirects to the top page and ends the session" do

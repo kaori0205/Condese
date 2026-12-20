@@ -56,7 +56,23 @@
 
         <div class="form-page-field">
           <%= f.label :memo, "メモ" %>
-          <%= f.text_area :memo, rows: 5, placeholder: "気になることや体調の変化を記録できます" %>
+          <p class="form-page-help">書かなくても記録できます。今の気持ちを残したいときにどうぞ。</p>
+          <details class="journal-prompts">
+            <summary>今日を振り返るヒント（任意）</summary>
+            <ul>
+              <% if @health_log.morning? %>
+                <li>今の気分をひと言で表すと？</li>
+                <li>今日、自分にしてあげたいことは？</li>
+              <% elsif @health_log.night? %>
+                <li>今日、少しほっとした瞬間は？</li>
+                <li>いま手放したいことは？</li>
+              <% else %>
+                <li>今の気分をひと言で表すと？</li>
+                <li>今日、少しほっとした瞬間は？</li>
+              <% end %>
+            </ul>
+          </details>
+          <%= f.text_area :memo, rows: 5, placeholder: "書きたいことを自由にどうぞ。ひと言だけでも大丈夫です。" %>
         </div>
 
         <div class="form-page-actions">
