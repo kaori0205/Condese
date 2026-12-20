@@ -34,18 +34,22 @@
         <% else %>
           <% { "morning" => "朝", "night" => "夜" }.each do |slot_key, slot_label| %>
             <% weather = @today_weather_logs[slot_key] %>
-            <div class="weather-slot">
-              <strong><%= slot_label %>：</strong>
+            <div class="weather-slot <%= 'weather-slot-empty' unless weather.present? %>">
+              <strong class="weather-slot-label"><%= slot_label %></strong>
               <% if weather.present? %>
-                <span><%= weather.weather %></span>
-                <span>/ 気温 <%= weather.temperature %>℃</span>
-                <span>/ 気圧 <%= weather.pressure %>hPa</span>
+                <span class="weather-icon" aria-hidden="true"><%= weather_icon(weather.weather) %></span>
+                <div class="weather-slot-details">
+                  <strong class="weather-condition"><%= weather.weather %></strong>
+                  <span class="weather-metric">気温 <%= weather.temperature %>℃</span>
+                  <span class="weather-metric">気圧 <%= weather.pressure %> hPa</span>
+                </div>
               <% else %>
-                <span>データなし</span>
+                <span class="weather-missing">データなし</span>
               <% end %>
             </div>
           <% end %>
         <% end %>
+        <p class="weather-context">天気・気圧は、日々の環境を振り返るための参考情報です。</p>
 
         <% if @weather_error.present? %>
           <p class="weather-error" role="alert"><%= @weather_error %></p>
@@ -71,9 +75,18 @@
         <% end %>
       </div>
 
-      <%# コンディション新規記録画面（health_logs#new）への遷移リンク %>
+      <%# 朝・夜それぞれの記録画面へ直接移動 %>
       <div class="mypage-action-area">
-        <%= link_to "コンディション記録はこちら", new_health_log_path, class: "mypage-record-btn" %>
+        <% if @today_morning_log.present? %>
+          <%= link_to "朝の記録を編集", edit_health_log_path(@today_morning_log), class: "mypage-record-btn" %>
+        <% else %>
+          <%= link_to "朝の記録をつける", new_health_log_path(time_slot: :morning), class: "mypage-record-btn" %>
+        <% end %>
+        <% if @today_night_log.present? %>
+          <%= link_to "夜の記録を編集", edit_health_log_path(@today_night_log), class: "mypage-record-btn" %>
+        <% else %>
+          <%= link_to "夜の記録をつける", new_health_log_path(time_slot: :night), class: "mypage-record-btn" %>
+        <% end %>
       </div>
 
       <%# コンディション推移グラフ（点をクリックすると該当データの編集画面へ遷移） %>
@@ -143,8 +156,11 @@
                               <% if log.sleep_hours.present? %>
                                 / 睡眠: <%= log.sleep_hours %>h
                               <% end %>
-                              <%= link_to "[編集]", edit_health_log_path(log), class: "history-edit-link" %>
                             </span>
+                            <div class="calendar-log-actions">
+                              <%= link_to "記録を見る", health_log_path(log), class: "history-view-link" %>
+                              <%= link_to "編集する", edit_health_log_path(log), class: "history-edit-link" %>
+                            </div>
                           <% end %>
                         </div>
                       <% end %>

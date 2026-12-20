@@ -1,0 +1,55 @@
+<% content_for :title, "記録を振り返る | Condese" %>
+<% content_for :head do %>
+  <%= stylesheet_link_tag "form_pages", "data-turbo-track": "reload" %>
+<% end %>
+
+<div class="form-page">
+  <header class="header">
+    <div class="header-logo">
+      <%= link_to image_tag("logo.png", alt: "Condese", class: "header-logo-image"), root_path %>
+    </div>
+    <nav class="header-nav" aria-label="ページメニュー">
+      <ul class="nav-list">
+        <li><%= link_to "マイページへ戻る", mypage_path, class: "nav-link" %></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-page-main">
+    <article class="form-page-card health-log-show">
+      <div class="form-page-heading">
+        <p class="form-page-eyebrow"><%= @health_log.morning? ? "朝の記録" : "夜の記録" %></p>
+        <h1><%= l(@health_log.recorded_date, format: :long) %> の振り返り</h1>
+      </div>
+
+      <dl class="health-log-summary">
+        <div>
+          <dt>体調</dt>
+          <dd><%= @health_log.condition_score %> / 5</dd>
+        </div>
+        <div>
+          <dt>睡眠時間</dt>
+          <dd><%= @health_log.sleep_hours %> 時間</dd>
+        </div>
+      </dl>
+
+      <section class="health-log-memo">
+        <h2>メモ</h2>
+        <% if @health_log.memo.present? %>
+          <%= simple_format(@health_log.memo) %>
+        <% else %>
+          <p class="form-page-note">この記録にはメモがありません。</p>
+        <% end %>
+      </section>
+
+      <div class="form-page-actions">
+        <%= link_to "この記録を編集", edit_health_log_path(@health_log), class: "form-page-submit health-log-edit-button" %>
+        <%= link_to "マイページへ戻る", mypage_path, class: "form-page-cancel" %>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Condese</p>
+  </footer>
+</div>

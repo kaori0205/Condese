@@ -50,13 +50,13 @@
 
 /* 今日の天気・気圧カード */
 .mypage-weather-card {
-  width: 60%;
-  min-height: 60px;
+  width: 100%;
+  min-height: 120px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
   text-align: left;
-  gap: 8px;
+  gap: 12px;
 }
 
 .mypage-weather-card h3 {
@@ -65,8 +65,57 @@
 }
 
 .weather-slot {
-  font-size: 0.92rem;
-  line-height: 1.5;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e6dece;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.weather-slot-label {
+  width: 2.5rem;
+  color: #665326;
+}
+
+.weather-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff2cc;
+  font-size: 1.5rem;
+}
+
+.weather-slot-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.weather-condition {
+  min-width: 6rem;
+  font-size: 1rem;
+}
+
+.weather-metric,
+.weather-missing {
+  color: #555;
+  font-size: 0.88rem;
+}
+
+.weather-slot-empty {
+  color: #666;
+}
+
+.weather-context {
+  color: #666;
+  font-size: 0.82rem;
 }
 
 .weather-attribution {
@@ -92,7 +141,9 @@
 
 .mypage-action-area {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 12px;
   margin: 8px 0;
 }
 
@@ -103,7 +154,7 @@
   background-color: #ffe6cc;
   border: 1px solid #d79b00;
   border-radius: 12px;
-  padding: 16px 32px;
+  padding: 14px 24px;
   font-size: 1rem;
   font-weight: bold;
   color: #333;
@@ -231,8 +282,34 @@
 }
 
 .history-edit-link {
-  margin-left: 2px;
-  font-size: 0.75rem;
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid #b78300;
+  border-radius: 6px;
+  background: #fff8e8;
+  color: #5d450d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.history-view-link {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid #9aabc0;
+  border-radius: 6px;
+  background: #f3f7fc;
+  color: #33465e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calendar-log-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
 }
 
 /* グラフエリア */

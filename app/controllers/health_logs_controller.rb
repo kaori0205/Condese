@@ -1,9 +1,13 @@
 class HealthLogsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_health_log, only: [ :edit, :update ]
+  before_action :set_health_log, only: [ :show, :edit, :update ]
 
   def new
     @health_log = HealthLog.new(recorded_date: Date.current)
+    @health_log.time_slot = params[:time_slot] if HealthLog.time_slots.key?(params[:time_slot])
+  end
+
+  def show
   end
 
   def create

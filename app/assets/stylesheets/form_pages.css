@@ -100,6 +100,74 @@
   font-size: 0.88rem;
 }
 
+.journal-prompts {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.journal-prompts summary {
+  width: fit-content;
+  color: #725515;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.journal-prompts ul {
+  margin: 8px 0 0 20px;
+  line-height: 1.7;
+}
+
+.health-log-show .form-page-heading {
+  margin-bottom: 24px;
+}
+
+.health-log-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.health-log-summary > div {
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff8e8;
+}
+
+.health-log-summary dt {
+  color: #666;
+  font-size: 0.88rem;
+}
+
+.health-log-summary dd {
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.health-log-memo {
+  margin: 28px 0;
+  padding: 20px;
+  border: 1px solid #eee3d0;
+  border-radius: 12px;
+  background: #fffdf8;
+  overflow-wrap: anywhere;
+}
+
+.health-log-memo h2 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.health-log-memo p {
+  line-height: 1.8;
+}
+
+.health-log-edit-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .form-page-actions {
   display: flex;
   flex-wrap: wrap;
@@ -144,5 +212,9 @@
 @media (max-width: 600px) {
   .form-page-main {
     padding: 24px 12px;
+  }
+
+  .health-log-summary {
+    grid-template-columns: 1fr;
   }
 }
