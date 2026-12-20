@@ -7,39 +7,30 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #fff;
+  background-color: #fffaf5;
 }
 
-/* メイン2カラム構成 */
+/* 中央に揃えた一列のメインコンテンツ */
 .mypage-main-wrapper {
-  display: flex;
+  width: min(100%, 1120px);
+  margin: 0 auto;
   flex: 1;
 }
 
-/* 左メインカラム（薄黄） */
 .mypage-primary-column {
-  flex: 2;
+  width: 100%;
   min-width: 0;
-  background-color: #fff2cc;
-  padding: 28px 32px;
+  background-color: #fff8ec;
+  padding: 32px clamp(16px, 4vw, 48px);
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* 右サイドバー（薄紫） */
-.mypage-sidebar-column {
-  flex: 1;
-  min-width: 0;
-  background-color: #e1d5e7;
-  padding: 28px 24px;
-  display: flex;
-}
-
 /* 共通カード */
 .mypage-card {
-  background-color: #f5f5f5;
-  border: 1px solid #666;
+  background-color: #fff;
+  border: 1px solid #e8dfd3;
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -134,32 +125,94 @@
 
 /* 今日の一言カード */
 .mypage-daily-quote-card {
-  width: 85%;
-  min-height: 100px;
-  margin: 0 auto;
+  width: 100%;
+}
+
+.mypage-highlight-card {
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.mypage-highlight-card--morning {
+  border-color: #ecd1ab;
+  background-color: #fff7eb;
+}
+
+.mypage-highlight-card--night {
+  border-color: #d8c3d8;
+  background-color: #f8f0f7;
+}
+
+.mypage-highlight-card--morning h3,
+.mypage-highlight-card--morning h4 {
+  color: #825b22;
+}
+
+.mypage-highlight-card--night h3,
+.mypage-highlight-card--night h4 {
+  color: #694d69;
+}
+
+.mypage-highlight-card h4 {
+  margin-bottom: 6px;
+}
+
+.mypage-period-label {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mypage-period-label--morning {
+  background-color: #ffe6cc;
+  color: #825b22;
+}
+
+.mypage-period-label--night {
+  background-color: #e1d5e7;
+  color: #694d69;
+}
+
+.mypage-pending-message {
+  color: #665d61;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .mypage-action-area {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin: 8px 0;
+  margin: 0;
 }
 
-/* コンディション記録ボタン（薄オレンジ） */
 .mypage-record-btn {
   display: inline-block;
   text-decoration: none;
-  background-color: #ffe6cc;
-  border: 1px solid #d79b00;
+  border: 1px solid;
   border-radius: 12px;
   padding: 14px 24px;
   font-size: 1rem;
   font-weight: bold;
-  color: #333;
   cursor: pointer;
   transition: opacity 0.2s, transform 0.1s;
+}
+
+.mypage-record-btn--morning {
+  border-color: #d79b00;
+  background-color: #ffe6cc;
+  color: #5c4312;
+}
+
+.mypage-record-btn--night {
+  border-color: #9673a6;
+  background-color: #f9f5fb;
+  color: #543e5d;
 }
 
 .mypage-record-btn:hover {
@@ -324,27 +377,28 @@
   display: block;
 }
 
-/* 右サイドバーのカード */
 .mypage-tips-card {
   width: 100%;
-  min-height: 400px;
-  border-radius: 24px;
+}
+
+.mypage-tips-card p {
+  line-height: 1.7;
 }
 
 /* スマホ・タブレット向けレスポンシブ対応 */
 @media (max-width: 768px) {
-  .mypage-main-wrapper {
-    flex-direction: column;
-  }
-
-  .mypage-primary-column,
-  .mypage-sidebar-column {
-    padding: 20px 16px;
+  .mypage-primary-column {
+    padding: 24px 16px;
   }
 
   .mypage-weather-card,
   .mypage-daily-quote-card {
     width: 100%;
+  }
+
+  .mypage-record-btn {
+    width: 100%;
+    text-align: center;
   }
 
   .calendar-table {

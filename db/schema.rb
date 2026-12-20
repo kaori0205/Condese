@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_231500) do
   create_table "daily_quotes", force: :cascade do |t|
     t.text "content", null: false
     t.string "author"
@@ -23,7 +23,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_010000) do
     t.date "recorded_date", null: false
     t.integer "time_slot", null: false
     t.integer "condition_score", null: false
-    t.float "sleep_hours", null: false
+    t.float "sleep_hours"
     t.text "memo"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

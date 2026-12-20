@@ -17,8 +17,20 @@ class HealthLogsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "select[name='health_log[time_slot]'] option[selected][value='night']"
+    assert_select "#sleep-hours-field[hidden]"
+    assert_select "#sleep-hours-field input[disabled]"
     assert_select "details.journal-prompts summary", text: "今日を振り返るヒント（任意）"
     assert_select "textarea[name='health_log[memo]'][placeholder*='ひと言だけでも大丈夫']"
+  end
+
+  test "morning form requires sleep hours" do
+    sign_in users(:one)
+
+    get new_health_log_url(time_slot: "morning")
+
+    assert_response :success
+    assert_select "#sleep-hours-field:not([hidden]) input[required]:not([disabled])"
+    assert_select "label[for='health_log_sleep_hours']", text: "昨夜の睡眠時間（時間）"
   end
 
   test "should create health log" do
@@ -45,14 +57,14 @@ class HealthLogsControllerTest < ActionDispatch::IntegrationTest
       health_log: {
         recorded_date: Date.current,
         time_slot: "night",
-        condition_score: 3,
-        sleep_hours: 7
+        condition_score: 3
       }
     }
 
     assert_redirected_to mypage_path
     assert HealthLog.last.refresh_tip.present?
     assert_nil HealthLog.last.daily_quote
+    assert_nil HealthLog.last.sleep_hours
   end
 
   test "updating a health log does not reassign its daily content" do
@@ -79,7 +91,6 @@ class HealthLogsControllerTest < ActionDispatch::IntegrationTest
       recorded_date: Date.current,
       time_slot: :night,
       condition_score: 4,
-      sleep_hours: 7.5,
       memo: "今日は少しほっとできた。"
     )
 
@@ -95,8 +106,7 @@ class HealthLogsControllerTest < ActionDispatch::IntegrationTest
     log = users(:two).health_logs.create!(
       recorded_date: Date.current,
       time_slot: :night,
-      condition_score: 4,
-      sleep_hours: 7
+      condition_score: 4
     )
 
     get health_log_url(log)

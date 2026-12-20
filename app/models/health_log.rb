@@ -10,7 +10,7 @@ class HealthLog < ApplicationRecord
   validates :recorded_date, presence: true
   validates :time_slot, presence: true
   validates :condition_score, presence: true
-  validates :sleep_hours, presence: true
+  validates :sleep_hours, presence: true, if: :morning?
 
   # この健康ログに対応する天気ログを1件取得
   def weather_log

@@ -22,7 +22,8 @@
         <p>記録した内容を確認し、必要な項目だけを修正できます。</p>
       </div>
 
-      <%= form_with model: @health_log, local: true, html: { class: "form-page-form" } do |f| %>
+      <%= form_with model: @health_log, local: true,
+        html: { class: "form-page-form", data: { controller: "health-log" } } do |f| %>
         <% if @health_log.errors.any? %>
           <div id="error_explanation" role="alert">
             <h2><%= @health_log.errors.count %>件のエラーがあります。</h2>
@@ -41,7 +42,9 @@
 
         <div class="form-page-field">
           <%= f.label :time_slot, "時間帯" %>
-          <%= f.select :time_slot, [["朝", "morning"], ["夜", "night"]], {}, required: true %>
+          <%= f.select :time_slot, [["朝", "morning"], ["夜", "night"]], {},
+            required: true, data: { action: "change->health-log#toggleSleepField",
+                                    health_log_target: "timeSlot" } %>
         </div>
 
         <div class="form-page-field">
@@ -49,9 +52,12 @@
           <%= f.number_field :condition_score, min: 1, max: 5, placeholder: "例：4", required: true %>
         </div>
 
-        <div class="form-page-field">
-          <%= f.label :sleep_hours, "睡眠時間（時間）" %>
-          <%= f.number_field :sleep_hours, min: 0, max: 24, step: 0.5, placeholder: "例：6.5", required: true %>
+        <div class="form-page-field" id="sleep-hours-field"
+          data-health-log-target="sleepField" <%= "hidden" if @health_log.night? %>>
+          <%= f.label :sleep_hours, "昨夜の睡眠時間（時間）" %>
+          <%= f.number_field :sleep_hours, min: 0, max: 24, step: 0.5, placeholder: "例：6.5",
+            value: (@health_log.sleep_hours if @health_log.morning?),
+            required: @health_log.morning?, disabled: @health_log.night? %>
         </div>
 
         <div class="form-page-field">

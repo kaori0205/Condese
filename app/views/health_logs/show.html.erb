@@ -27,10 +27,12 @@
           <dt>体調</dt>
           <dd><%= @health_log.condition_score %> / 5</dd>
         </div>
-        <div>
-          <dt>睡眠時間</dt>
-          <dd><%= @health_log.sleep_hours %> 時間</dd>
-        </div>
+        <% if @health_log.sleep_hours.present? %>
+          <div>
+            <dt>睡眠時間</dt>
+            <dd><%= @health_log.sleep_hours %> 時間</dd>
+          </div>
+        <% end %>
       </dl>
 
       <section class="health-log-memo">

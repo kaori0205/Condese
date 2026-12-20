@@ -56,6 +56,10 @@
   gap: 8px;
 }
 
+.form-page-field[hidden] {
+  display: none;
+}
+
 .form-page-field label,
 .form-page-field-label {
   font-weight: 700;
