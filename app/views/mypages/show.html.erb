@@ -18,9 +18,8 @@
     </nav>
   </header>
 
-  <%# メインコンテンツ（左メインエリア + 右サイドバーの2カラム） %>
+  <%# 天気から記録の振り返りまでを一列に並べる %>
   <main class="mypage-main-wrapper">
-    <%# 左メインエリア：天気・今日の一言・記録ボタン・グラフ・カレンダー履歴 %>
     <section class="mypage-primary-column">
       <%# 天気・気圧表示エリア（当日の朝・夜） %>
       <div class="mypage-card mypage-weather-card">
@@ -61,31 +60,54 @@
       </div>
 
       <%# 当日の朝ログに紐づく今日の一言 %>
-      <div class="mypage-card mypage-daily-quote-card">
+      <div class="mypage-card mypage-daily-quote-card mypage-highlight-card mypage-highlight-card--morning">
+        <span class="mypage-period-label mypage-period-label--morning">朝</span>
+        <h3>今日の一言</h3>
         <% if @today_morning_log&.daily_quote %>
           <div>
-            <h3>今日の一言</h3>
             <p><%= @today_morning_log.daily_quote.content %></p>
             <% if @today_morning_log.daily_quote.author.present? %>
               <p>— <%= @today_morning_log.daily_quote.author %></p>
             <% end %>
           </div>
         <% else %>
-          <p>朝ログを記録すると、今日の一言が表示されます。</p>
+          <p class="mypage-pending-message">朝の記録後に、今日の一言が表示されます。</p>
         <% end %>
       </div>
 
-      <%# 朝・夜それぞれの記録画面へ直接移動 %>
-      <div class="mypage-action-area">
+      <%# 朝の記録 %>
+      <div class="mypage-action-area mypage-morning-action">
         <% if @today_morning_log.present? %>
-          <%= link_to "朝の記録を編集", edit_health_log_path(@today_morning_log), class: "mypage-record-btn" %>
+          <%= link_to "朝の記録を編集", edit_health_log_path(@today_morning_log),
+            class: "mypage-record-btn mypage-record-btn--morning" %>
         <% else %>
-          <%= link_to "朝の記録をつける", new_health_log_path(time_slot: :morning), class: "mypage-record-btn" %>
+          <%= link_to "朝の記録をつける", new_health_log_path(time_slot: :morning),
+            class: "mypage-record-btn mypage-record-btn--morning" %>
         <% end %>
-        <% if @today_night_log.present? %>
-          <%= link_to "夜の記録を編集", edit_health_log_path(@today_night_log), class: "mypage-record-btn" %>
+      </div>
+
+      <%# 夜ログに紐づく気分転換のヒント %>
+      <div class="mypage-card mypage-tips-card mypage-highlight-card mypage-highlight-card--night">
+        <span class="mypage-period-label mypage-period-label--night">夜</span>
+        <h3>気分転換のヒント</h3>
+        <% if @today_night_log&.refresh_tip %>
+          <div>
+            <h4><%= @today_night_log.refresh_tip.title %></h4>
+            <p><%= @today_night_log.refresh_tip.description %></p>
+          </div>
         <% else %>
-          <%= link_to "夜の記録をつける", new_health_log_path(time_slot: :night), class: "mypage-record-btn" %>
+          <p class="mypage-pending-message">夜の記録後に、気分転換のヒントが表示されます。</p>
+        <% end %>
+      </div>
+
+      <%# 夜の記録 %>
+      <div class="mypage-action-area mypage-night-action">
+        <% if @today_night_log.present? %>
+          <%= link_to "夜の記録を編集", edit_health_log_path(@today_night_log),
+            class: "mypage-record-btn mypage-record-btn--night" %>
+        <% else %>
+          <%= link_to "夜の記録をつける", new_health_log_path(time_slot: :night),
+            class: "mypage-record-btn mypage-record-btn--night" %>
         <% end %>
       </div>
 
@@ -178,20 +200,6 @@
       </section>
     </section>
 
-    <%# 右サイドバー：当日の夜ログに紐づく気分転換のヒント %>
-    <aside class="mypage-sidebar-column">
-      <div class="mypage-card mypage-tips-card">
-        <% if @today_night_log&.refresh_tip %>
-          <div>
-            <h3>ストレス解消や気分転換のヒント</h3>
-            <h4><%= @today_night_log.refresh_tip.title %></h4>
-            <p><%= @today_night_log.refresh_tip.description %></p>
-          </div>
-        <% else %>
-          <p>夜ログを記録すると、気分転換のヒントが表示されます。</p>
-        <% end %>
-      </div>
-    </aside>
   </main>
 
   <%# フッター領域 %>

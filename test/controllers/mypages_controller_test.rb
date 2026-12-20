@@ -22,7 +22,8 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".mypage-container"
     assert_select ".mypage-primary-column"
-    assert_select ".mypage-sidebar-column"
+    assert_select ".mypage-sidebar-column", count: 0
+    assert_select ".mypage-primary-column .mypage-tips-card"
     assert_select ".header-nav a[href='#{edit_user_registration_path}']", text: "アカウント設定"
     assert_select ".header-nav form.button_to button.nav-link", text: "ログアウト"
     assert_select 'link[rel="stylesheet"][href*="mypages"]'
@@ -53,9 +54,40 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     get mypage_path
 
     assert_response :success
+    assert_select ".mypage-highlight-card", count: 2
+    assert_select ".mypage-daily-quote-card.mypage-highlight-card--morning .mypage-period-label", text: "朝"
+    assert_select ".mypage-tips-card.mypage-highlight-card--night .mypage-period-label", text: "夜"
     assert_select ".mypage-daily-quote-card", text: /#{Regexp.escape(quote.content)}/
     assert_select ".mypage-tips-card", text: /#{Regexp.escape(tip.title)}/
     assert_select ".mypage-tips-card", text: /#{Regexp.escape(tip.description)}/
+  end
+
+  test "orders the mypage as one daily flow" do
+    sign_in create_user
+
+    get mypage_path
+
+    assert_response :success
+    document = Nokogiri::HTML(response.body)
+    child_classes = document.css(".mypage-primary-column > *").map do |element|
+      element["class"].to_s.split
+    end
+    section_order = %w[
+      mypage-weather-card
+      mypage-daily-quote-card
+      mypage-morning-action
+      mypage-tips-card
+      mypage-night-action
+      mypage-chart-section
+      mypage-history
+    ]
+    positions = section_order.map do |class_name|
+      child_classes.index { |classes| classes.include?(class_name) }
+    end
+
+    assert positions.all?
+    assert_equal positions.sort, positions
+    assert_select ".mypage-sidebar-column", count: 0
   end
 
   test "shows direct morning and night recording actions and visual weather summaries" do
@@ -76,6 +108,14 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "a[href='#{new_health_log_path(time_slot: :morning)}']", text: "朝の記録をつける"
     assert_select "a[href='#{new_health_log_path(time_slot: :night)}']", text: "夜の記録をつける"
+    assert_select ".mypage-morning-action .mypage-record-btn--morning"
+    assert_select ".mypage-night-action .mypage-record-btn--night"
+    assert_select ".mypage-daily-quote-card h3", text: "今日の一言"
+    assert_select ".mypage-daily-quote-card .mypage-pending-message",
+      text: "朝の記録後に、今日の一言が表示されます。"
+    assert_select ".mypage-tips-card h3", text: "気分転換のヒント"
+    assert_select ".mypage-tips-card .mypage-pending-message",
+      text: "夜の記録後に、気分転換のヒントが表示されます。"
     assert_select ".weather-icon", text: "☀️"
     assert_select ".weather-condition", text: "晴れ"
     assert_select ".weather-context", text: /参考情報/
