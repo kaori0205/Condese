@@ -13,16 +13,11 @@ class MypagesController < ApplicationController
     @prev_month = @current_month.prev_month
     @next_month = @current_month.next_month
 
-    @weather_error = nil
-    if current_user.location_code.present?
-      begin
-        ::OpenMeteo::WeatherSync.new(current_user).call(month: @current_month)
-      rescue ::OpenMeteo::LocationNotConfigured
-        @weather_error = "位置情報が未設定です。アカウント設定で現在地を取得してください。"
-      rescue ::OpenMeteo::Error => error
-        Rails.logger.warn("Open-Meteo sync failed for user_id=#{current_user.id}: #{error.class}")
-        @weather_error = "天気情報を更新できませんでした。保存済みデータがあれば表示しています。"
-      end
+    @weather_error = flash[:weather_error]
+    @weather_notice = flash[:weather_notice]
+    if @weather_error.blank? && current_user.location_code.present? &&
+       (current_user.location_latitude.blank? || current_user.location_longitude.blank?)
+      @weather_error = "位置情報が未設定です。アカウント設定で現在地を取得してください。"
     end
 
     # 月毎カレンダー表示用：指定月のログをまとめて取得し、[日付, 時間帯] をキーにする
@@ -53,6 +48,25 @@ class MypagesController < ApplicationController
         edit_url: edit_health_log_path(log)
       }
     end
+  end
+
+  def refresh_weather
+    if current_user.location_code.blank?
+      redirect_to mypage_path(month: parse_month(params[:month]).strftime("%Y-%m")),
+        flash: { weather_error: "地域が未設定のため、天気情報を更新できません。" }
+      return
+    end
+
+    ::OpenMeteo::WeatherSync.new(current_user).call(month: parse_month(params[:month]))
+    redirect_to mypage_path(month: parse_month(params[:month]).strftime("%Y-%m")),
+      flash: { weather_notice: "天気情報を更新しました。" }
+  rescue ::OpenMeteo::LocationNotConfigured
+    redirect_to mypage_path(month: parse_month(params[:month]).strftime("%Y-%m")),
+      flash: { weather_error: "位置情報が未設定です。アカウント設定で現在地を取得してください。" }
+  rescue ::OpenMeteo::Error => error
+    Rails.logger.warn("Open-Meteo sync failed for user_id=#{current_user.id}: #{error.class}")
+    redirect_to mypage_path(month: parse_month(params[:month]).strftime("%Y-%m")),
+      flash: { weather_error: "天気情報を更新できませんでした。保存済みデータがあれば表示しています。" }
   end
 
   private

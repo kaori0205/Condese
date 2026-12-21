@@ -55,7 +55,7 @@
         <div class="form-page-field" id="sleep-hours-field"
           data-health-log-target="sleepField" <%= "hidden" if @health_log.night? %>>
           <%= f.label :sleep_hours, "昨夜の睡眠時間（時間）" %>
-          <%= f.number_field :sleep_hours, min: 0, max: 24, step: 0.5, placeholder: "例：6.5",
+          <%= f.number_field :sleep_hours, min: 0, max: 12, step: 0.5, placeholder: "例：6.5",
             value: (@health_log.sleep_hours if @health_log.morning?),
             required: @health_log.morning?, disabled: @health_log.night? %>
         </div>

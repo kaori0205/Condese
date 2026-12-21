@@ -62,6 +62,50 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".mypage-tips-card", text: /#{Regexp.escape(tip.description)}/
   end
 
+  test "connects sleep chart points across night logs without sleep hours" do
+    user = create_user
+    date = Date.current - 1.day
+    user.health_logs.create!(
+      recorded_date: date,
+      time_slot: :morning,
+      condition_score: 3,
+      sleep_hours: 7
+    )
+    user.health_logs.create!(
+      recorded_date: date,
+      time_slot: :night,
+      condition_score: 3
+    )
+    user.health_logs.create!(
+      recorded_date: date + 1.day,
+      time_slot: :morning,
+      condition_score: 4,
+      sleep_hours: 6
+    )
+    sign_in user
+
+    get mypage_path
+
+    assert_response :success
+    canvas = Nokogiri::HTML(response.body).at_css("#healthLogChart")
+    assert canvas
+    chart_items = JSON.parse(canvas["data-items"])
+    assert_equal [ 7.0, nil, 6.0 ], chart_items.map { |item| item["sleep_hours"] }
+    assert_includes response.body, "spanGaps: true"
+  end
+
+  test "POST weather refresh reports missing location coordinates" do
+    user = create_user
+    user.update!(location_code: "12345")
+    sign_in user
+
+    post refresh_mypage_weather_path(month: "2026-11")
+
+    assert_redirected_to mypage_path(month: "2026-11")
+    follow_redirect!
+    assert_select ".weather-error", text: /位置情報が未設定/
+  end
+
   test "orders the mypage as one daily flow" do
     sign_in create_user
 
