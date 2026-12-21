@@ -50,6 +50,22 @@ class HealthLogsControllerTest < ActionDispatch::IntegrationTest
     assert_nil HealthLog.last.refresh_tip
   end
 
+  test "GET health_logs/create does not create a health log" do
+    sign_in users(:one)
+
+    assert_no_difference "HealthLog.count" do
+      get "/health_logs/create", params: {
+        health_log: {
+          recorded_date: Date.current,
+          time_slot: "night",
+          condition_score: 3
+        }
+      }
+    end
+
+    assert_response :not_found
+  end
+
   test "should assign a refresh tip to a new night log" do
     sign_in users(:one)
 

@@ -55,6 +55,19 @@
   font-size: 1rem;
 }
 
+.weather-refresh-button {
+  padding: 8px 14px;
+  border: 1px solid #d8c9a7;
+  border-radius: 8px;
+  background: #fff;
+  color: #665326;
+  cursor: pointer;
+}
+
+.weather-refresh-button:hover {
+  background: #f8f3e8;
+}
+
 .weather-slot {
   display: flex;
   width: 100%;

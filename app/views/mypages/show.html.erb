@@ -53,6 +53,14 @@
         <% if @weather_error.present? %>
           <p class="weather-error" role="alert"><%= @weather_error %></p>
         <% end %>
+        <% if @weather_notice.present? %>
+          <p class="weather-notice" role="status"><%= @weather_notice %></p>
+        <% end %>
+        <% if current_user.location_code.present? && open_meteo_location_configured %>
+          <%= button_to "天気情報を更新",
+            refresh_mypage_weather_path(month: @current_month.strftime("%Y-%m")),
+            method: :post, class: "weather-refresh-button" %>
+        <% end %>
 
         <% if today_weather_present && open_meteo_location_configured %>
           <%= render "weather_attribution" %>
@@ -253,6 +261,7 @@
               pointRadius: 5,
               pointHoverRadius: 8,
               tension: 0.2,
+              spanGaps: true,
               yAxisID: "ySleep"
             }
           ]
