@@ -4,7 +4,7 @@
    
 /* メイン画像エリア */
 .main-visual {
-  background-image: url("main.png");
+  background-image: image-url("main.png");
   background-position: center;
   background-size: cover;
   width: 100%;
