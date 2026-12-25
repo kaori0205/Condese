@@ -6,10 +6,6 @@
 
 朝晩のコンディションを数秒で記録し、体調や生活リズムの傾向を振り返ることができるWebアプリケーションです。
 
-<p>
-  <img src="./screenshots/top.png" width="80%" alt="Condese トップ画面">
-</p>
-
 ## 概要
 
 Condeseは、デスクワークなどで感じる心身のコンディションを「なんとなく」で終わらせず、朝晩のワンタップ記録として残せるセルフケア支援アプリです。
@@ -60,11 +56,18 @@ Condeseは、デスクワークなどで感じる心身のコンディション�
 
 トップページから「新規登録」を選び、お名前、メールアドレス、パスワードを入力してアカウントを作成します。天気表示地域は任意です。
 
-<p>
-  <img src="./screenshots/signup.png" width="80%" alt="Condese 新規登録画面">
+<p align="center">
+  <img src="./screenshots/top.png" width="48%" alt="Condese トップ画面">
+  <img src="./screenshots/signup.png" width="48%" alt="Condese 新規登録画面">
 </p>
 
 天気表示を利用する場合は、登録時またはアカウント設定画面でブラウザーの位置情報を許可します。取得した座標は約100m単位に丸めて保存されます。
+
+既にアカウントをお持ちの場合は、トップページの「ログイン」からサインインできます。
+
+<p align="center">
+  <img src="./screenshots/login.png" width="48%" alt="Condese ログイン画面">
+</p>
 
 ### 2. 朝のコンディションを記録する
 
@@ -91,7 +94,11 @@ Condeseは、デスクワークなどで感じる心身のコンディション�
 マイページでは、当日の朝夜の記録、今日の名言、気分転換ヒント、天気・気温・気圧、コンディション推移グラフ、月別カレンダーを確認できます。
 
 <p>
-  <img src="./screenshots/mypage-with-records.png" width="80%" alt="Condese マイページ画面">
+  <img src="./screenshots/mypage-with-records.png" width="80%" alt="天気・一言・ヒント・グラフを表示したマイページ">
+</p>
+
+<p>
+  <img src="./screenshots/mypage.png" width="80%" alt="記録カレンダーと記録を見る・編集するボタン">
 </p>
 
 グラフ上の点を選択すると該当記録の編集画面へ移動します。カレンダーでは前月・次月への移動、各記録の確認・編集も可能です。
