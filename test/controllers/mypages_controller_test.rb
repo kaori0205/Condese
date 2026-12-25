@@ -178,8 +178,11 @@ class MypagesControllerTest < ActionDispatch::IntegrationTest
     get mypage_path
 
     assert_response :success
-    assert_select ".calendar-log-actions a[href='#{health_log_path(log)}']", text: "記録を見る"
-    assert_select ".calendar-log-actions a[href='#{edit_health_log_path(log)}']", text: "編集する"
+    assert_select "turbo-frame#calendar[data-turbo-action='advance']"
+    assert_select ".calendar-log-actions a[href='#{health_log_path(log)}'][data-turbo-frame='_top']",
+      text: "記録を見る"
+    assert_select ".calendar-log-actions a[href='#{edit_health_log_path(log)}'][data-turbo-frame='_top']",
+      text: "編集する"
   end
 
   test "attributes displayed weather data to Open-Meteo" do

@@ -260,6 +260,13 @@
   text-align: left;
 }
 
+.mypage-calendar-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
 .mypage-history h3 {
   margin: 0;
 }
