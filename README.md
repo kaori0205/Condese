@@ -8,7 +8,7 @@
 
 ## 概要
 
-Condeseは、デスクワークなどで感じる心身のコンディションを「なんとなく」で終わらせず、朝晩のワンタップ記録として残せるセルフケア支援アプリです。
+[Condese](https://condese.onrender.com/)は、デスクワークなどで感じる心身のコンディションを「なんとなく」で終わらせず、朝晩のワンタップ記録として残せるセルフケア支援アプリです。
 
 朝は前夜の睡眠時間、体調スコア、メモを記録し、夜は体調スコアやメモを中心に記録できます。蓄積した記録はカレンダーとグラフで振り返ることができ、記録時には朝の名言や夜の気分転換ヒントも表示されます。
 
@@ -155,27 +155,10 @@ Condeseは、デスクワークなどで感じる心身のコンディション�
   - Stimulus
   - Chart.js
 - 認証: Devise
-- 国際化: devise-i18n、rails-i18n
+- 日本語対応: devise-i18n、rails-i18n
 - 外部API: Open-Meteo
 - コンテナ・デプロイ: Docker、Kamal、Thruster
 - テスト: Minitest、Capybara、Selenium
-
-## ローカル実行方法
-
-```bash
-bin/rails db:prepare
-bin/rails db:seed
-bin/rails server
-```
-
-ブラウザーで `http://localhost:3000` を開いて利用できます。
-
-テストを実行する場合は次のコマンドを使用します。
-
-```bash
-bin/rails test
-bin/rails test:system
-```
 
 ## 工夫した点
 
